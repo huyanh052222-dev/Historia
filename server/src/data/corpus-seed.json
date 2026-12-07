@@ -1,0 +1,1820 @@
+{
+  "generatedAt": "2026-12-07T09:32:07.146Z",
+  "periods": [
+    {
+      "id": "ch-01",
+      "chapterNumber": 1,
+      "romanNumeral": "I",
+      "slug": "tien-su-va-so-su",
+      "title": "Tiền sử và Sơ sử trên lãnh thổ Việt Nam",
+      "shortTitle": "Tiền sử & Sơ sử",
+      "timeframe": "Khoảng 30.000 TCN – thế kỷ I TCN",
+      "dynastyIds": [
+        "dyn-tien-su"
+      ],
+      "primarySourceIds": [
+        "src-khaoco-dongson",
+        "src-baotang-lsqg",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "ch-02",
+      "chapterNumber": 2,
+      "romanNumeral": "II",
+      "slug": "van-lang-au-lac",
+      "title": "Thời đại Văn Lang – Âu Lạc và buổi đầu dựng nước",
+      "shortTitle": "Văn Lang – Âu Lạc",
+      "timeframe": "Khoảng thế kỷ VII TCN – 179 TCN (ước định học thuật)",
+      "dynastyIds": [
+        "dyn-hong-bang",
+        "dyn-au-lac"
+      ],
+      "primarySourceIds": [
+        "src-nxukhxh-vanlang",
+        "src-khaoco-dongson",
+        "src-dvsktt",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "ch-03",
+      "chapterNumber": 3,
+      "romanNumeral": "III",
+      "slug": "thoi-ky-bac-thuoc",
+      "title": "Thời kỳ Bắc thuộc và cuộc đấu tranh giành độc lập",
+      "shortTitle": "Thời kỳ Bắc thuộc",
+      "timeframe": "179 TCN – 938",
+      "dynastyIds": [
+        "dyn-trung-vuong",
+        "dyn-tien-ly",
+        "dyn-tu-chu-ho-khuc"
+      ],
+      "primarySourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "ch-04",
+      "chapterNumber": 4,
+      "romanNumeral": "IV",
+      "slug": "ngo-dinh-tien-le",
+      "title": "Buổi đầu độc lập: Ngô – Đinh – Tiền Lê",
+      "shortTitle": "Ngô – Đinh – Tiền Lê",
+      "timeframe": "938 – 1009",
+      "dynastyIds": [
+        "dyn-ngo",
+        "dyn-dinh",
+        "dyn-tien-le"
+      ],
+      "primarySourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "ch-05",
+      "chapterNumber": 5,
+      "romanNumeral": "V",
+      "slug": "thoi-ly-tran",
+      "title": "Kỷ nguyên Đại Việt thịnh trị: Thời Lý – Trần",
+      "shortTitle": "Thời Lý – Trần",
+      "timeframe": "1009 – 1400",
+      "dynastyIds": [
+        "dyn-ly",
+        "dyn-tran"
+      ],
+      "primarySourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "ch-06",
+      "chapterNumber": 6,
+      "romanNumeral": "VI",
+      "slug": "nha-ho-minh-thuoc-khoi-nghia-lam-son",
+      "title": "Nhà Hồ, Thời kỳ Minh thuộc và Khởi nghĩa Lam Sơn",
+      "shortTitle": "Nhà Hồ – Minh thuộc – Lam Sơn",
+      "timeframe": "1400 – 1428",
+      "dynastyIds": [
+        "dyn-ho",
+        "dyn-hau-tran"
+      ],
+      "primarySourceIds": [
+        "src-binhngo-daicao",
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "ch-07",
+      "chapterNumber": 7,
+      "romanNumeral": "VII",
+      "slug": "le-so-mac-trinh-nguyen",
+      "title": "Lê Sơ, Nhà Mạc, Cục diện Trịnh – Nguyễn và Tiến trình Phương Nam",
+      "shortTitle": "Lê Sơ – Mạc – Trịnh – Nguyễn",
+      "timeframe": "1428 – 1771",
+      "dynastyIds": [
+        "dyn-le-so",
+        "dyn-mac",
+        "dyn-le-trung-hung-trinh-nguyen"
+      ],
+      "primarySourceIds": [
+        "src-hongduc-quocluat",
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "ch-08",
+      "chapterNumber": 8,
+      "romanNumeral": "VIII",
+      "slug": "tay-son-va-nha-nguyen",
+      "title": "Phong trào Tây Sơn và Vương triều Nguyễn thế kỷ XIX",
+      "shortTitle": "Tây Sơn & Nhà Nguyễn",
+      "timeframe": "1771 – 1858",
+      "dynastyIds": [
+        "dyn-tay-son",
+        "dyn-nguyen-doc-lap"
+      ],
+      "primarySourceIds": [
+        "src-chauban-nguyen",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "ch-09",
+      "chapterNumber": 9,
+      "romanNumeral": "IX",
+      "slug": "thoi-phap-thuoc",
+      "title": "Thời Pháp thuộc và Các phong trào yêu nước",
+      "shortTitle": "Thời Pháp thuộc (1858–1945)",
+      "timeframe": "1858 – 1945",
+      "dynastyIds": [
+        "dyn-thuoc-dia-phap"
+      ],
+      "primarySourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-chauban-nguyen",
+        "src-luutruqg-1945",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "ch-10",
+      "chapterNumber": 10,
+      "romanNumeral": "X",
+      "slug": "viet-nam-tu-1945-den-nay",
+      "title": "Việt Nam từ năm 1945 đến nay: Độc lập, Thống nhất và Đổi Mới",
+      "shortTitle": "Việt Nam 1945 – nay",
+      "timeframe": "1945 – 2026",
+      "dynastyIds": [
+        "dyn-vn-hien-dai"
+      ],
+      "primarySourceIds": [
+        "src-luutruqg-1945",
+        "src-hiepdinh-geneve-paris",
+        "src-doimoi-1986",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-dvsktt",
+      "title": "Đại Việt sử ký toàn thư (大越史記全書)",
+      "shortTitle": "Đại Việt sử ký toàn thư",
+      "authorsOrInstitution": "Ngô Sĩ Liên và các sử thần triều Lê sơ – Lê trung hưng (chủ biên hiệu đính hiện đại: Viện Khoa học Xã hội Việt Nam)",
+      "originalPeriod": "Thế kỷ XV – XVII (bản khắc in Nội các quan bản năm Chính Hòa thứ 18, 1697)",
+      "publicationInfo": "Bản dịch tiếng Việt nhiều tập, NXB Khoa học xã hội, Hà Nội (nhiều lần tái bản có khảo đính chữ Hán và chú giải).",
+      "publisher": "NXB Khoa học xã hội (hiệu đính từ bản Nội các quan bản 1697)",
+      "publicationYear": "1697 (bản khắc gốc); bản dịch khảo đính hiện đại tái bản nhiều lần",
+      "tier": "primary_chronicle",
+      "sourceCategory": "Sử liệu gốc",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "catalog_reference_only",
+      "copyrightStatus": "public_domain_historical",
+      "usageTerms": "Nguyên bản Hán văn thế kỷ XVII thuộc di sản công cộng; bản dịch tiếng Việt hiện đại và chú giải thuộc quyền xuất bản của đơn vị dịch thuật — thư viện chỉ dẫn thư mục và tổng hợp diễn giải học thuật, không sao chép toàn văn bản dịch.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-02",
+        "ch-03",
+        "ch-04",
+        "ch-05",
+        "ch-06",
+        "ch-07"
+      ],
+      "notes": "Bộ quốc sử biên niên quan trọng bậc nhất của Việt Nam thời quân chủ, gồm Ngoại kỷ (từ Hồng Bàng đến hết Ngô) và Bản kỷ (từ Đinh đến hết Lê Gia Tông). Phần Ngoại kỷ ghi chép nhiều truyền thuyết và dã sử cần đối chiếu chặt với khảo cổ học; phần Bản kỷ từ thế kỷ X trở đi có giá trị sử liệu gốc cao nhưng vẫn mang góc nhìn chính thống Nho giáo thời Lê.",
+      "recommendedCheckAction": "Cần đối chiếu trực tiếp quyển, tờ và nguyên văn Hán văn trên bản in khảo đính (NXB Khoa học xã hội) trước khi trích dẫn niên đại chi tiết hoặc nguyên văn chiếu, biểu."
+    },
+    {
+      "id": "src-kdvstgcm",
+      "title": "Khâm định Việt sử Thông giám cương mục (欽定越史通鑑綱目)",
+      "shortTitle": "Khâm định Việt sử Thông giám cương mục",
+      "authorsOrInstitution": "Quốc sử quán triều Nguyễn (Phan Thanh Giản tổng tài cùng các sử thần biên soạn)",
+      "originalPeriod": "Biên soạn 1856–1881, khắc in năm 1884 (triều Tự Đức – Kiến Phúc)",
+      "publicationInfo": "Bản dịch tiếng Việt của Viện Sử học, NXB Giáo dục / NXB Khoa học xã hội, Hà Nội.",
+      "publisher": "Quốc sử quán triều Nguyễn (bản dịch: NXB Giáo dục / NXB Khoa học xã hội)",
+      "publicationYear": "1884 (khắc in gốc); bản dịch tiếng Việt hiện đại của Viện Sử học",
+      "tier": "primary_chronicle",
+      "sourceCategory": "Sử liệu gốc",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "catalog_reference_only",
+      "copyrightStatus": "public_domain_historical",
+      "usageTerms": "Nguyên bản khắc in năm 1884 thuộc phạm vi công cộng; bản dịch tiếng Việt của Viện Sử học chỉ được tham chiếu thư mục và đối chiếu địa danh – niên biểu, không trích chép nguyên chương.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-02",
+        "ch-03",
+        "ch-04",
+        "ch-05",
+        "ch-06",
+        "ch-07",
+        "ch-08"
+      ],
+      "notes": "Bộ thông sử viết theo thể cương mục gồm Tiền biên và Chính biên (từ Hùng Vương đến hết nhà Lê năm 1789), có hệ thống lời phê của vua Tự Đức và phần khảo cứu địa danh – niên đại phong phú của sử thần thế kỷ XIX. Rất hữu ích để đối chiếu chéo với Đại Việt sử ký toàn thư, nhưng cần tách bạch nhận định chính trị của triều Nguyễn (đặc biệt về nhà Mạc, nhà Hồ và Tây Sơn).",
+      "recommendedCheckAction": "Cần tra cứu trực tiếp bản dịch Viện Sử học (quyển Tiền biên / Chính biên cụ thể) để đối chiếu sai dị về địa danh cổ và niên biểu."
+    },
+    {
+      "id": "src-viensuhoc-lsvn",
+      "title": "Lịch sử Việt Nam (Bộ 15 tập)",
+      "shortTitle": "Lịch sử Việt Nam — Viện Sử học (15 tập)",
+      "authorsOrInstitution": "Viện Sử học — Viện Hàn lâm Khoa học xã hội Việt Nam (Trần Đức Cường tổng chủ biên cùng tập thể tác giả)",
+      "originalPeriod": "Công trình tổng hợp học thuật thế kỷ XXI",
+      "publicationInfo": "NXB Khoa học xã hội, Hà Nội (bộ thông sử tiêu chuẩn 15 tập, từ khởi thủy đến đầu thế kỷ XXI).",
+      "publisher": "NXB Khoa học xã hội (Viện Sử học — Viện Hàn lâm KHXH Việt Nam)",
+      "publicationYear": "2013–2017 (xuất bản bộ 15 tập và tái bản)",
+      "tier": "institute_research",
+      "sourceCategory": "Công trình nghiên cứu học thuật",
+      "isPrimary": false,
+      "url": null,
+      "verificationStatus": "catalog_reference_only",
+      "copyrightStatus": "copyrighted_reference_only",
+      "usageTerms": "Ấn phẩm nghiên cứu có bản quyền của NXB Khoa học xã hội và tập thể tác giả. Thư viện tuyệt đối không sao chép nội dung sách; chỉ sử dụng làm khung phân kỳ chuẩn và trích dẫn thư mục để người đọc tự đối chiếu bản in.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-01",
+        "ch-02",
+        "ch-03",
+        "ch-04",
+        "ch-05",
+        "ch-06",
+        "ch-07",
+        "ch-08",
+        "ch-09",
+        "ch-10"
+      ],
+      "notes": "Bộ thông sử hàn lâm có hệ thống biên khảo hiện đại nhất của giới sử học trong nước, tích hợp kết quả khảo cổ học, sử học, dân tộc học và lưu trữ. Phù hợp làm khung phân kỳ chuẩn cho thư viện; tuy nhiên từng chuyên đề vẫn cần đối chiếu thêm với công bố quốc tế và tư liệu lưu trữ gốc khi có tranh luận học thuật.",
+      "recommendedCheckAction": "Cần đối chiếu số tập, chương và chú thích tài liệu gốc tương ứng trong từng tập của bộ 15 tập khi bổ sung bài chuyên sâu."
+    },
+    {
+      "id": "src-baotang-lsqg",
+      "title": "Hồ sơ trưng bày, hiện vật và chuyên khảo Bảo tàng Lịch sử Quốc gia Việt Nam",
+      "shortTitle": "Tư liệu Bảo tàng Lịch sử Quốc gia",
+      "authorsOrInstitution": "Bảo tàng Lịch sử Quốc gia Việt Nam (VNMH)",
+      "originalPeriod": "Hệ thống trưng bày hiện vật từ Tiền sử đến Cận – Hiện đại",
+      "publicationInfo": "Danh mục hiện vật trưng bày thường trực, bảo vật quốc gia và các tập san nghiên cứu của Bảo tàng Lịch sử Quốc gia, Hà Nội.",
+      "publisher": "Bảo tàng Lịch sử Quốc gia Việt Nam",
+      "publicationYear": "Cập nhật định kỳ theo hệ thống trưng bày và hồ sơ bảo vật quốc gia",
+      "tier": "museum_archive",
+      "sourceCategory": "Tài liệu lưu trữ",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "needs_direct_inspection",
+      "copyrightStatus": "state_archive_restricted",
+      "usageTerms": "Hồ sơ hiện vật và hình ảnh bảo tàng chịu sự quản lý của Bảo tàng Lịch sử Quốc gia Việt Nam. Thư viện không dùng ảnh sao chép trái phép; mọi tham chiếu đều ở dạng danh mục thư mục học thuật.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-01",
+        "ch-02",
+        "ch-04",
+        "ch-05",
+        "ch-06",
+        "ch-08",
+        "ch-09",
+        "ch-03",
+        "ch-10"
+      ],
+      "notes": "Nguồn tư liệu vật chất quan trọng về trống đồng Đông Sơn (Ngọc Lũ, Hoàng Hạ), vũ khí Cổ Loa, gốm Lý – Trần, ấn tín và sắc phong các triều đại. Thư viện cá nhân hiện chỉ tham chiếu ở mức danh mục trưng bày; mọi thông số đo đạc, ký hiệu kho và ảnh hiện vật cần kiểm tra trực tiếp từ hồ sơ bảo tàng.",
+      "recommendedCheckAction": "Kiểm tra hồ sơ hiện vật và ký hiệu bảo tàng chính thức trước khi đính kèm ảnh tư liệu hoặc trích dẫn niên đại tuyệt đối của hiện vật cụ thể."
+    },
+    {
+      "id": "src-khaoco-dongson",
+      "title": "Hệ thống tư liệu khảo cổ học Tiền sử – Sơ sử Việt Nam (Sơn Vi, Hòa Bình, Bắc Sơn, Phùng Nguyên – Đông Sơn)",
+      "shortTitle": "Tư liệu Viện Khảo cổ học (Tiền sử – Đông Sơn)",
+      "authorsOrInstitution": "Viện Khảo cổ học — Viện Hàn lâm Khoa học xã hội Việt Nam",
+      "originalPeriod": "Các đợt khai quật khảo cổ học từ đầu thế kỷ XX đến nay",
+      "publicationInfo": "Tạp chí Khảo cổ học, loạt chuyên khảo về Văn hóa Sơn Vi, Văn hóa Hòa Bình, Văn hóa Đông Sơn và báo cáo \"Những phát hiện mới về khảo cổ học\", NXB Khoa học xã hội.",
+      "publisher": "Viện Khảo cổ học — NXB Khoa học xã hội",
+      "publicationYear": "Xuất bản liên tục nhiều thập niên (tổng hợp đến hiện nay)",
+      "tier": "institute_research",
+      "sourceCategory": "Công trình nghiên cứu học thuật",
+      "isPrimary": false,
+      "url": null,
+      "verificationStatus": "needs_direct_inspection",
+      "copyrightStatus": "copyrighted_reference_only",
+      "usageTerms": "Báo cáo khai quật và chuyên khảo thuộc bản quyền Viện Khảo cổ học và NXB Khoa học xã hội. Chỉ dẫn thư mục học thuật và tóm tắt khái niệm khoa học được đồng thuận, không sao chép bản vẽ/bảng số liệu gốc.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-01",
+        "ch-02"
+      ],
+      "notes": "Cung cấp bằng chứng địa tầng, công cụ đá cuội ghè đẽo, đồ gốm và kỹ nghệ luyện kim đồng – sắt làm nền tảng khoa học cho giai đoạn tiền sử và sơ sử. Niên đại tuyệt đối (C14/AMS) của nhiều di chỉ vẫn đang tiếp tục được hiệu chỉnh theo các đợt khai quật mới.",
+      "recommendedCheckAction": "Đối chiếu trực tiếp báo cáo khai quật và bảng hiệu chỉnh niên đại C14 trên Tạp chí Khảo cổ học khi cần nêu số liệu địa tầng chi tiết."
+    },
+    {
+      "id": "src-nxukhxh-vanlang",
+      "title": "Hùng Vương dựng nước và Nghiên cứu khảo cổ – lịch sử Thành Cổ Loa",
+      "shortTitle": "Nghiên cứu Thời đại Hùng Vương & Cổ Loa",
+      "authorsOrInstitution": "Viện Sử học & Viện Khảo cổ học — Viện Hàn lâm Khoa học xã hội Việt Nam",
+      "originalPeriod": "Các kỷ yếu nghiên cứu liên ngành từ cuối thập niên 1960 đến nay",
+      "publicationInfo": "Loạt tập san Hùng Vương dựng nước và các chuyên khảo về Thành Cổ Loa, NXB Khoa học xã hội, Hà Nội.",
+      "publisher": "NXB Khoa học xã hội",
+      "publicationYear": "1970–1974 (tập san Hùng Vương dựng nước) và các chuyên khảo Cổ Loa sau này",
+      "tier": "academic_monograph",
+      "sourceCategory": "Công trình nghiên cứu học thuật",
+      "isPrimary": false,
+      "url": null,
+      "verificationStatus": "needs_direct_inspection",
+      "copyrightStatus": "copyrighted_reference_only",
+      "usageTerms": "Chuyên khảo liên ngành có bản quyền xuất bản; thư viện chỉ tổng hợp phương pháp luận phân định truyền thuyết và khảo cổ học theo chuẩn trích dẫn học thuật.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-01",
+        "ch-02"
+      ],
+      "notes": "Tập hợp kết quả nghiên cứu liên ngành (khảo cổ học, sử học, ngôn ngữ học, dân tộc học) về giai đoạn Văn Lang – Âu Lạc và cấu trúc ba vòng thành Cổ Loa. Giúp phân định rạch ròi giữa cốt lõi lịch sử – khảo cổ (quá trình phân hóa xã hội, trị thủy, thủ lĩnh liên minh bộ lạc) với lớp phủ truyền thuyết dân gian.",
+      "recommendedCheckAction": "Kiểm chứng trực tiếp các báo cáo khai quật gần đây tại di tích Cổ Loa (lớp đất đắp, lò đúc mũi tên đồng, ngói ống) để cập nhật giả thuyết niên đại xây thành."
+    },
+    {
+      "id": "src-binhngo-daicao",
+      "title": "Bình Ngô đại cáo và Lam Sơn thực lục (tư liệu Hán-Nôm thế kỷ XV)",
+      "shortTitle": "Bình Ngô đại cáo & Lam Sơn thực lục",
+      "authorsOrInstitution": "Nguyễn Trãi (soạn thảo Bình Ngô đại cáo); văn bản Lam Sơn thực lục biên soạn thời Lê sơ",
+      "originalPeriod": "Thế kỷ XV (1428–1431 và các bản khắc in đời sau)",
+      "publicationInfo": "Tuyển tập Nguyễn Trãi toàn tập (NXB Khoa học xã hội) và các bản dịch khảo đính Lam Sơn thực lục của giới nghiên cứu Hán-Nôm.",
+      "publisher": "NXB Khoa học xã hội (tuyển tập khảo đính Hán-Nôm)",
+      "publicationYear": "1428–1431 (nguyên tác); bản khảo đính hiện đại tái bản nhiều lần",
+      "tier": "primary_chronicle",
+      "sourceCategory": "Sử liệu gốc",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "catalog_reference_only",
+      "copyrightStatus": "public_domain_historical",
+      "usageTerms": "Nguyên văn cổ thế kỷ XV thuộc di sản văn hiến công cộng; phần dịch thuật và khảo chú hiện đại được tôn trọng bản quyền bằng hình thức trích dẫn thư mục.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-06",
+        "ch-07"
+      ],
+      "notes": "Tư liệu đương thời trực tiếp phản ánh tư tưởng độc lập dân tộc, nhân nghĩa, diễn biến khởi nghĩa Lam Sơn và bối cảnh rút quân nhà Minh. Khi nghiên cứu, cần đối chiếu giữa văn bản tuyên ngôn chính trị (Bình Ngô đại cáo), ký sự nội bộ (Lam Sơn thực lục) với Minh thực lục để có cái nhìn hai chiều.",
+      "recommendedCheckAction": "Đối chiếu nguyên bản chữ Hán trong Nguyễn Trãi toàn tập (tập khảo đính) trước khi trích dẫn nguyên văn các đoạn văn cổ."
+    },
+    {
+      "id": "src-hongduc-quocluat",
+      "title": "Quốc triều hình luật (Bộ luật Hồng Đức)",
+      "shortTitle": "Quốc triều hình luật (Luật Hồng Đức)",
+      "authorsOrInstitution": "Triều đình Lê sơ (tập đại thành dưới triều Lê Thánh Tông, 1460–1497); Viện Sử học tổ chức dịch và chú giải",
+      "originalPeriod": "Thế kỷ XV (bổ sung đến thời Lê trung hưng)",
+      "publicationInfo": "Bản dịch tiếng Việt Quốc triều hình luật (Luật hình triều Lê), Viện Sử học, NXB Pháp lý / NXB Chính trị quốc gia.",
+      "publisher": "Viện Sử học — NXB Pháp lý / NXB Chính trị quốc gia",
+      "publicationYear": "Thế kỷ XV (nguyên điển); bản dịch tiếng Việt hiện đại nhiều lần tái bản",
+      "tier": "primary_chronicle",
+      "sourceCategory": "Văn bản chính thức",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "catalog_reference_only",
+      "copyrightStatus": "public_domain_historical",
+      "usageTerms": "Văn bản pháp điển lịch sử thế kỷ XV thuộc di sản công cộng; bản dịch hiện đại và chú thích pháp lý chỉ được tham chiếu thư mục phục vụ phân tích thể chế.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-07"
+      ],
+      "notes": "Bộ pháp điển tiêu biểu nhất của nhà nước quân chủ Đại Việt với 722 điều chia thành 6 quyển, 13 chương. Thể hiện sự kết hợp giữa khuôn mẫu Đường luật với các quy phạm thuần Việt (quyền thừa kế và tài sản của phụ nữ, bảo vệ điền sản công, trách nhiệm quan lại và luật lệ biên cương).",
+      "recommendedCheckAction": "Tra cứu chính xác số điều và nguyên văn bản dịch trong Quốc triều hình luật trước khi trích dẫn điều khoản cụ thể."
+    },
+    {
+      "id": "src-chauban-nguyen",
+      "title": "Châu bản triều Nguyễn và Mộc bản triều Nguyễn",
+      "shortTitle": "Châu bản & Mộc bản triều Nguyễn",
+      "authorsOrInstitution": "Triều đình nhà Nguyễn (1802–1945); bảo quản tại Cục Văn thư và Lưu trữ nhà nước (Trung tâm Lưu trữ quốc gia I & IV)",
+      "originalPeriod": "1802–1945 (Di sản Tư liệu Thế giới khu vực và toàn cầu do UNESCO ghi danh)",
+      "publicationInfo": "Hệ thống danh mục mục lục Châu bản triều Nguyễn và thư mục Mộc bản triều Nguyễn do Cục Văn thư và Lưu trữ nhà nước xuất bản.",
+      "publisher": "Cục Văn thư và Lưu trữ nhà nước (TTLTQG I & IV)",
+      "publicationYear": "1802–1945 (văn bản gốc); xuất bản mục lục và số hóa lưu trữ thời hiện đại",
+      "tier": "museum_archive",
+      "sourceCategory": "Tài liệu lưu trữ",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "needs_direct_inspection",
+      "copyrightStatus": "state_archive_restricted",
+      "usageTerms": "Phông lưu trữ quốc gia đặc biệt chịu quy định khai thác của Cục Văn thư và Lưu trữ nhà nước. Thư viện chỉ trích dẫn ở cấp độ danh mục phông tư liệu và khuyến nghị tra cứu trực tiếp ký hiệu hồ sơ.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-08",
+        "ch-09"
+      ],
+      "notes": "Nguồn văn bản hành chính gốc quý giá bậc nhất của thế kỷ XIX – nửa đầu thế kỷ XX (tấu, sớ, dụ, chỉ có ngự phê bằng mực son của các hoàng đế Nguyễn), phản ánh cải cách hành chính Minh Mạng, quản lý lãnh thổ, biển đảo, thuế khóa, đê điều và ứng phó với phương Tây.",
+      "recommendedCheckAction": "Cần tra cứu ký hiệu phông lưu trữ, tập, tờ cụ thể tại Trung tâm Lưu trữ quốc gia I/IV hoặc các tập công bố mục lục Châu bản khi trích dẫn văn bản hành chính gốc."
+    },
+    {
+      "id": "src-phapthuoc-nghiencuu",
+      "title": "Lịch sử Việt Nam thời cận đại (1858–1945) — Chuyên khảo nghiên cứu",
+      "shortTitle": "Lịch sử Việt Nam thời cận đại (1858–1945)",
+      "authorsOrInstitution": "Viện Sử học và các nhà sử học cận đại Việt Nam",
+      "originalPeriod": "Giai đoạn nghiên cứu 1858–1945",
+      "publicationInfo": "Các tập cận đại trong bộ Lịch sử Việt Nam (NXB Khoa học xã hội) và chuyên khảo về kinh tế – xã hội, phong trào yêu nước đầu thế kỷ XX.",
+      "publisher": "NXB Khoa học xã hội / NXB Giáo dục (tài liệu nghiên cứu & giáo trình đại học)",
+      "publicationYear": "Các ấn bản nghiên cứu cận đại xuất bản thế kỷ XXI",
+      "tier": "official_education",
+      "sourceCategory": "Tài liệu giáo dục",
+      "isPrimary": false,
+      "url": null,
+      "verificationStatus": "catalog_reference_only",
+      "copyrightStatus": "open_educational_citation",
+      "usageTerms": "Sử dụng theo nguyên tắc tổng hợp học thuật và dẫn nguồn thư mục rõ ràng; mọi trích dẫn số liệu kinh tế – dân số cần kiểm chứng trực tiếp tại ấn phẩm in hoặc niên giám thống kê gốc.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-09",
+        "ch-10"
+      ],
+      "notes": "Tổng hợp cơ cấu cai trị thuộc địa (Liên bang Đông Dương, chia ba kỳ), hai cuộc khai thác thuộc địa, sự phân hóa giai cấp mới và phổ đa dạng các khuynh hướng cứu nước từ Cần Vương, Đông Du, Duy Tân đến phong trào dân chủ và cách mạng vô sản.",
+      "recommendedCheckAction": "Đối chiếu thêm số liệu kinh tế – nhân khẩu từ niên giám thống kê Đông Dương và văn kiện gốc các phong trào khi viết chuyên khảo sâu."
+    },
+    {
+      "id": "src-luutruqg-1945",
+      "title": "Tư liệu lưu trữ Cách mạng tháng Tám năm 1945 và Tuyên ngôn Độc lập",
+      "shortTitle": "Tư liệu lưu trữ Cách mạng tháng Tám 1945",
+      "authorsOrInstitution": "Cục Văn thư và Lưu trữ nhà nước Việt Nam / Bảo tàng Lịch sử Quốc gia",
+      "originalPeriod": "Năm 1945–1946",
+      "publicationInfo": "Các tập văn kiện lưu trữ về Tổng khởi nghĩa tháng Tám 1945, Tuyên ngôn Độc lập ngày 2/9/1945 và Sắc lệnh Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa.",
+      "publisher": "Cục Văn thư và Lưu trữ nhà nước (TTLTQG III) & NXB Chính trị quốc gia",
+      "publicationYear": "1945–1946 (văn kiện gốc); tuyển tập công bố lưu trữ hiện đại",
+      "tier": "museum_archive",
+      "sourceCategory": "Tài liệu lưu trữ",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "needs_direct_inspection",
+      "copyrightStatus": "state_archive_restricted",
+      "usageTerms": "Văn kiện nhà nước công bố công khai có giá trị tham khảo lịch sử; hồ sơ lưu trữ gốc tuân thủ quy định khai thác của Cục Văn thư và Lưu trữ nhà nước.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-09",
+        "ch-10"
+      ],
+      "notes": "Nguồn văn kiện gốc xác lập sự ra đời của nhà nước Việt Nam hiện đại, bối cảnh nạn đói Ất Dậu 1945, Nhật đảo chính Pháp 9/3/1945, Quốc dân Đại hội Tân Trào và những sắc lệnh xây dựng chính quyền, bình dân học vụ, Tổng tuyển cử 6/1/1946.",
+      "recommendedCheckAction": "Kiểm tra văn bản gốc trong Văn kiện Đảng toàn tập, Công báo Việt Nam Dân chủ Cộng hòa 1945–1946 và hồ sơ Trung tâm Lưu trữ quốc gia III trước khi trích dẫn nguyên văn."
+    },
+    {
+      "id": "src-hiepdinh-geneve-paris",
+      "title": "Hệ thống văn kiện Hiệp định Genève (1954) và Hiệp định Paris (1973)",
+      "shortTitle": "Văn kiện Hiệp định Genève 1954 & Paris 1973",
+      "authorsOrInstitution": "Các bên ký kết hội nghị quốc tế; lưu trữ ngoại giao Bộ Ngoại giao Việt Nam và lưu trữ quốc tế",
+      "originalPeriod": "1954 và 1973",
+      "publicationInfo": "Các tuyển tập văn kiện ngoại giao Việt Nam hiện đại, NXB Chính trị quốc gia và tài liệu công bố của cơ quan lưu trữ ngoại giao.",
+      "publisher": "Bộ Ngoại giao Việt Nam / NXB Chính trị quốc gia Sự thật & lưu trữ hội nghị quốc tế",
+      "publicationYear": "1954 & 1973 (văn kiện ký kết); tuyển tập công bố ngoại giao",
+      "tier": "primary_chronicle",
+      "sourceCategory": "Văn bản chính thức",
+      "isPrimary": true,
+      "url": null,
+      "verificationStatus": "needs_direct_inspection",
+      "copyrightStatus": "public_domain_historical",
+      "usageTerms": "Điều ước và văn kiện ngoại giao quốc tế là tư liệu công cộng phục vụ nghiên cứu; chú giải biên tập thuộc quyền xuất bản của đơn vị ấn hành — chỉ tham chiếu thư mục.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-10"
+      ],
+      "notes": "Hai văn kiện ngoại giao đa phương mang tính bước ngoặt của lịch sử Việt Nam thế kỷ XX: Hiệp định Genève (20–21/7/1954) chấm dứt chiến tranh Đông Dương lần thứ nhất cùng Tuyên bố cuối cùng về giới tuyến quân sự tạm thời vĩ tuyến 17; Hiệp định Paris (27/1/1973) về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.",
+      "recommendedCheckAction": "Đối chiếu nguyên văn các điều khoản pháp lý và biên bản ngoại giao được giải mật (cả trong nước và quốc tế) khi phân tích sâu về điều khoản thi hành."
+    },
+    {
+      "id": "src-doimoi-1986",
+      "title": "Văn kiện Đại hội đại biểu toàn quốc lần thứ VI (1986) và Nghiên cứu Kinh tế – Xã hội thời kỳ Đổi Mới",
+      "shortTitle": "Văn kiện Đại hội VI (1986) & Nghiên cứu Đổi Mới",
+      "authorsOrInstitution": "NXB Chính trị quốc gia Sự thật & Viện Hàn lâm Khoa học xã hội Việt Nam (cùng báo cáo thống kê Tổng cục Thống kê)",
+      "originalPeriod": "Từ tháng 12/1986 đến 2026",
+      "publicationInfo": "Văn kiện Đại hội Đảng thời kỳ Đổi Mới, Niên giám Thống kê Việt Nam và các công trình tổng kết 30–40 năm Đổi Mới.",
+      "publisher": "NXB Chính trị quốc gia Sự thật & Tổng cục Thống kê Việt Nam",
+      "publicationYear": "1986–2026 (hệ thống văn kiện và niên giám thống kê định kỳ)",
+      "tier": "institute_research",
+      "sourceCategory": "Văn bản chính thức",
+      "isPrimary": false,
+      "url": null,
+      "verificationStatus": "needs_direct_inspection",
+      "copyrightStatus": "open_educational_citation",
+      "usageTerms": "Văn kiện chính thức và niên giám thống kê được tham chiếu theo chuẩn trích dẫn học thuật; các chỉ số giai đoạn 2020–2026 cần kiểm tra bản phát hành chính thức mới nhất của Tổng cục Thống kê.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-10"
+      ],
+      "notes": "Ghi nhận bước ngoặt từ kinh tế kế hoạch hóa tập trung bao cấp sang kinh tế hàng hóa nhiều thành phần định hướng xã hội chủ nghĩa, cải cách nông nghiệp (Khoán 10), bình thường hóa quan hệ quốc tế, gia nhập ASEAN (1995), WTO (2007) và chuyển đổi kinh tế – số hóa giai đoạn sau. Các số liệu gần năm 2026 cần cập nhật trực tiếp từ Niên giám Thống kê chính thức.",
+      "recommendedCheckAction": "Kiểm tra trực tiếp Niên giám Thống kê và văn kiện công bố chính thức cho mọi chỉ số kinh tế – xã hội giai đoạn 2020–2026."
+    },
+    {
+      "id": "src-tapchi-ncls",
+      "title": "Tạp chí Nghiên cứu Lịch sử (Danh mục tham khảo học thuật)",
+      "shortTitle": "Tạp chí Nghiên cứu Lịch sử — Viện Sử học",
+      "authorsOrInstitution": "Viện Sử học — Viện Hàn lâm Khoa học xã hội Việt Nam",
+      "originalPeriod": "Xuất bản định kỳ từ năm 1954 (tiền thân là Tập san Văn Sử Địa) đến nay",
+      "publicationInfo": "Ấn phẩm học thuật có phản biện của Viện Sử học, Hà Nội.",
+      "publisher": "Viện Sử học Việt Nam",
+      "publicationYear": "1954–2026 (xuất bản định kỳ hằng tháng)",
+      "tier": "scholarly_journal",
+      "sourceCategory": "Tài liệu tham khảo bổ trợ",
+      "isPrimary": false,
+      "url": null,
+      "verificationStatus": "catalog_reference_only",
+      "copyrightStatus": "copyrighted_reference_only",
+      "usageTerms": "Bài nghiên cứu trên tạp chí thuộc bản quyền Viện Sử học và từng tác giả. Thư viện chỉ nêu ở cấp danh mục tạp chí tham khảo bổ trợ cho các mục tranh luận sử học, không tự ý bịa số báo hoặc số trang.",
+      "accessedAt": "2026-12-07",
+      "periodIds": [
+        "ch-01",
+        "ch-02",
+        "ch-05",
+        "ch-06",
+        "ch-07",
+        "ch-08",
+        "ch-09",
+        "ch-10",
+        "ch-03",
+        "ch-04"
+      ],
+      "notes": "Diễn đàn học thuật trung tâm của giới sử học Việt Nam, nơi công bố các bài tranh luận chuyên sâu về phân kỳ lịch sử, cải cách Hồ Quý Ly, vị thế nhà Mạc, tính chất phong trào Tây Sơn, triều Nguyễn thế kỷ XIX và lịch sử hiện đại. Thư viện dẫn nguồn ở cấp danh mục tạp chí — không bịa số báo hay số trang cụ thể khi chưa kiểm chứng trực tiếp.",
+      "recommendedCheckAction": "Tra cứu mục lục số báo, tên tác giả và số trang cụ thể trên thư viện tạp chí in hoặc cơ sở dữ liệu thư viện quốc gia khi bổ sung chú thích chân trang."
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-ch-01",
+      "slug": "van-hoa-dong-son-va-tien-su-viet-nam",
+      "periodId": "ch-01",
+      "title": "Tiền sử và Sơ sử Việt Nam: Từ Văn hóa Sơn Vi – Hòa Bình đến Đỉnh cao Đông Sơn",
+      "subtitle": "Hành trình hàng vạn năm thích nghi với môi trường nhiệt đới ẩm, cuộc cách mạng nông nghiệp sớm và sự bùng nổ của kỹ nghệ luyện kim đồng – sắt tạo nền tảng cho nền văn minh Việt cổ",
+      "timeframe": "Khoảng 23.000 năm TCN – Thế kỷ I/II CN",
+      "location": "Lưu vực sông Hồng, sông Mã, sông Cả cùng không gian Sa Huỳnh (miền Trung) và Đồng Nai (miền Nam)",
+      "domains": [
+        "Khảo cổ & Tiền sử",
+        "Kinh tế & Thương mại",
+        "Văn hóa & Tôn giáo"
+      ],
+      "epistemicKind": "hypothesis",
+      "verificationStatus": "archaeological_hypothesis",
+      "readingTimeMinutes": 15,
+      "wordCount": 3295,
+      "updatedAt": "2026-12-07",
+      "sourceIds": [
+        "src-khaoco-dongson",
+        "src-baotang-lsqg",
+        "src-viensuhoc-lsvn",
+        "src-nxukhxh-vanlang",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-hung-vuong"
+      ],
+      "eventIds": [
+        "evt-son-vi-hoa-binh-bac-son",
+        "evt-phung-nguyen-dong-son"
+      ]
+    },
+    {
+      "id": "art-ch-02",
+      "slug": "van-lang-au-lac-va-thanh-co-loa",
+      "periodId": "ch-02",
+      "title": "Văn Lang – Âu Lạc và Thành Cổ Loa: Phân định Truyền thuyết, Khảo cổ học và Sử liệu",
+      "subtitle": "Giải mã buổi bình minh dựng nước của người Việt qua lăng kính đối chiếu ba tầng tư liệu: huyền sử dân gian, chứng cứ vật chất khảo cổ học và thư tịch cổ đại",
+      "timeframe": "Khoảng thế kỷ VII TCN – năm 179 TCN (theo khung khảo cổ – sử liệu)",
+      "location": "Lưu vực sông Hồng, vùng trung du Phong Châu và kinh đô Cổ Loa (Đông Anh, Hà Nội)",
+      "domains": [
+        "Chính trị & Nhà nước",
+        "Khảo cổ & Tiền sử",
+        "Quân sự & Bảo vệ lãnh thổ",
+        "Văn hóa & Tôn giáo"
+      ],
+      "epistemicKind": "hypothesis",
+      "verificationStatus": "archaeological_hypothesis",
+      "readingTimeMinutes": 15,
+      "wordCount": 3314,
+      "updatedAt": "2026-12-07",
+      "sourceIds": [
+        "src-nxukhxh-vanlang",
+        "src-khaoco-dongson",
+        "src-baotang-lsqg",
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-hung-vuong",
+        "fig-an-duong-vuong"
+      ],
+      "eventIds": [
+        "evt-nha-nuoc-van-lang",
+        "evt-thanh-co-loa-au-lac"
+      ]
+    },
+    {
+      "id": "art-ch-03",
+      "slug": "bac-thuoc-va-chien-thang-bach-dang-938",
+      "periodId": "ch-03",
+      "title": "Một thiên niên kỷ Bắc thuộc và Bước ngoặt Chiến thắng Bạch Đằng năm 938",
+      "subtitle": "Cơ chế đô hộ và đồng hóa của các triều đại phương Bắc, sức sống bền bỉ của cộng đồng làng xã Việt và chuỗi khởi nghĩa dẫn tới kỷ nguyên độc lập",
+      "timeframe": "Năm 179 TCN – năm 938",
+      "location": "Giao Chỉ, Cửu Chân, Nhật Nam, Giao Châu, An Nam Đô hộ phủ và cửa sông Bạch Đằng",
+      "domains": [
+        "Quân sự & Bảo vệ lãnh thổ",
+        "Chính trị & Nhà nước",
+        "Văn hóa & Tôn giáo",
+        "Xã hội & Pháp luật"
+      ],
+      "epistemicKind": "fact",
+      "verificationStatus": "verified_consensus",
+      "readingTimeMinutes": 15,
+      "wordCount": 3388,
+      "updatedAt": "2026-12-07",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-hai-ba-trung",
+        "fig-ba-trieu",
+        "fig-ly-bi",
+        "fig-khuc-thua-du",
+        "fig-ngo-quyen"
+      ],
+      "eventIds": [
+        "evt-trieu-da-bac-thuoc",
+        "evt-khoi-nghia-hai-ba-trung",
+        "evt-khoi-nghia-ba-trieu",
+        "evt-nha-nuoc-van-xuan",
+        "evt-khuc-thua-du-905",
+        "evt-chien-thang-bach-dang-938"
+      ]
+    },
+    {
+      "id": "art-ch-04",
+      "slug": "ngo-dinh-tien-le-va-qua-trinh-thong-nhat-quoc-gia",
+      "periodId": "ch-04",
+      "title": "Từ Loạn 12 sứ quân đến Nhà Đinh và Nhà Tiền Lê: Củng cố Nhà nước Quân chủ Độc lập",
+      "subtitle": "Quá trình vượt qua khủng hoảng cát cứ hậu Bắc thuộc, kiến tạo quốc hiệu Đại Cồ Việt tại kinh đô Hoa Lư và bảo vệ chủ quyền trước thử thách đầu tiên từ nhà Tống",
+      "timeframe": "Năm 939 – năm 1009",
+      "location": "Cổ Loa, vùng đồng bằng Bắc Bộ, kinh đô Hoa Lư (Ninh Bình), Bạch Đằng và Chi Lăng",
+      "domains": [
+        "Chính trị & Nhà nước",
+        "Quân sự & Bảo vệ lãnh thổ",
+        "Kinh tế & Thương mại",
+        "Ngoại giao & Hội nhập"
+      ],
+      "epistemicKind": "fact",
+      "verificationStatus": "verified_consensus",
+      "readingTimeMinutes": 13,
+      "wordCount": 2950,
+      "updatedAt": "2026-12-07",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-ngo-quyen",
+        "fig-dinh-bo-linh",
+        "fig-le-hoan"
+      ],
+      "eventIds": [
+        "evt-loan-12-su-quan-nha-dinh",
+        "evt-tien-le-chong-tong-981"
+      ]
+    },
+    {
+      "id": "art-ch-05",
+      "slug": "nha-ly-nha-tran-va-ba-lan-khang-chien-chong-nguyen-mong",
+      "periodId": "ch-05",
+      "title": "Thời đại Lý – Trần: Dời đô Thăng Long, Kiến thiết Quốc gia và Ba lần Kháng chiến chống Nguyên – Mông (1258–1288)",
+      "subtitle": "Bốn thế kỷ rực rỡ nhất của nền văn minh Đại Việt trung đại — từ tầm nhìn thiên niên kỷ trong Chiếu dời đô năm 1010, phòng tuyến sông Như Nguyệt đến bản anh hùng ca ba lần đánh bại đế chế Nguyên – Mông",
+      "timeframe": "Năm 1009 – năm 1400",
+      "location": "Kinh đô Thăng Long, phòng tuyến Như Nguyệt, Vạn Kiếp, Tây Kết, Chương Dương, Vân Đồn và sông Bạch Đằng",
+      "domains": [
+        "Chính trị & Nhà nước",
+        "Quân sự & Bảo vệ lãnh thổ",
+        "Văn hóa & Tôn giáo",
+        "Kinh tế & Thương mại",
+        "Xã hội & Pháp luật"
+      ],
+      "epistemicKind": "fact",
+      "verificationStatus": "verified_consensus",
+      "readingTimeMinutes": 16,
+      "wordCount": 3624,
+      "updatedAt": "2026-12-07",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-ly-cong-uan",
+        "fig-ly-thuong-kiet",
+        "fig-tran-quoc-tuan",
+        "fig-tran-nhan-tong"
+      ],
+      "eventIds": [
+        "evt-chieu-doi-do-thang-long",
+        "evt-khang-chien-chong-tong-1075-1077",
+        "evt-hoi-nghi-binh-than-dien-hong",
+        "evt-chien-thang-bach-dang-1288"
+      ]
+    },
+    {
+      "id": "art-ch06",
+      "slug": "nha-ho-minh-thuoc-va-khoi-nghia-lam-son",
+      "periodId": "ch-06",
+      "title": "Nhà Hồ, Thời kỳ Minh thuộc và Cuộc Khởi nghĩa Lam Sơn (1400–1428)",
+      "subtitle": "Từ chương trình cải cách đầy tranh cãi của Hồ Quý Ly đến cuộc chiến tranh giải phóng dân tộc và tuyên ngôn chủ quyền Đại Việt thế kỷ XV",
+      "timeframe": "1400–1428",
+      "location": "Thành Tây Đô (Thanh Hóa), Đông Quan (Thăng Long), Lam Sơn, Nghệ An và toàn lãnh thổ Đại Việt",
+      "domains": [
+        "Chính trị & Nhà nước",
+        "Quân sự & Bảo vệ lãnh thổ",
+        "Kinh tế & Thương mại",
+        "Văn hóa & Tôn giáo",
+        "Ngoại giao & Hội nhập"
+      ],
+      "epistemicKind": "debate",
+      "verificationStatus": "scholarly_debate",
+      "readingTimeMinutes": 14,
+      "wordCount": 3085,
+      "updatedAt": "2026-12-01",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-binhngo-daicao",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-ho-quy-ly",
+        "fig-le-loi",
+        "fig-nguyen-trai"
+      ],
+      "eventIds": [
+        "evt-nha-ho-cai-cach-1400",
+        "evt-minh-thuoc-1407",
+        "evt-khoi-nghia-lam-son-1418"
+      ]
+    },
+    {
+      "id": "art-ch07",
+      "slug": "le-so-bo-luat-hong-duc-va-trinh-nguyen-phan-tranh",
+      "periodId": "ch-07",
+      "title": "Từ Thịnh trị Lê Sơ và Bộ luật Hồng Đức đến Cục diện Trịnh – Nguyễn và Tiến trình Phương Nam",
+      "subtitle": "Đỉnh cao pháp chế thế kỷ XV, vai trò lịch sử của nhà Mạc, sự chia cắt Đàng Ngoài – Đàng Trong và công cuộc mở rộng không gian lãnh thổ – văn hóa Đại Việt",
+      "timeframe": "1428–1771",
+      "location": "Thăng Long, Thanh – Nghệ, Phố Hiến, Thuận Hóa, Hội An và phủ Gia Định",
+      "domains": [
+        "Chính trị & Nhà nước",
+        "Xã hội & Pháp luật",
+        "Kinh tế & Thương mại",
+        "Văn hóa & Tôn giáo",
+        "Quân sự & Bảo vệ lãnh thổ"
+      ],
+      "epistemicKind": "debate",
+      "verificationStatus": "scholarly_debate",
+      "readingTimeMinutes": 13,
+      "wordCount": 2896,
+      "updatedAt": "2026-12-01",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-hongduc-quocluat",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-le-loi",
+        "fig-nguyen-trai",
+        "fig-le-thanh-tong",
+        "fig-mac-dang-dung",
+        "fig-nguyen-hoang"
+      ],
+      "eventIds": [
+        "evt-luat-hong-duc-1483",
+        "evt-nam-bac-trieu-1527",
+        "evt-trinh-nguyen-phan-tranh-1627"
+      ]
+    },
+    {
+      "id": "art-ch08",
+      "slug": "phong-trao-tay-son-va-vuong-trieu-nguyen",
+      "periodId": "ch-08",
+      "title": "Phong trào Tây Sơn (1771–1802) và Vương triều Nguyễn trong Thế kỷ XIX",
+      "subtitle": "Từ cơn bão nông dân đập tan chia cắt và đánh bại ngoại xâm hai đầu đến công cuộc thống nhất lãnh thổ, cải cách hành chính Minh Mạng và bi kịch bế tắc trước làn sóng phương Tây",
+      "timeframe": "1771–1884 (Trọng tâm 1771–1858)",
+      "location": "Ấp Tây Sơn (Bình Định), Rạch Gầm – Xoài Mút, Ngọc Hồi – Đống Đa, Gia Định và Kinh đô Huế",
+      "domains": [
+        "Quân sự & Bảo vệ lãnh thổ",
+        "Chính trị & Nhà nước",
+        "Xã hội & Pháp luật",
+        "Kinh tế & Thương mại",
+        "Ngoại giao & Hội nhập"
+      ],
+      "epistemicKind": "debate",
+      "verificationStatus": "scholarly_debate",
+      "readingTimeMinutes": 14,
+      "wordCount": 2966,
+      "updatedAt": "2026-12-01",
+      "sourceIds": [
+        "src-kdvstgcm",
+        "src-chauban-nguyen",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-nguyen-hoang",
+        "fig-nguyen-hue",
+        "fig-nguyen-anh",
+        "fig-minh-mang"
+      ],
+      "eventIds": [
+        "evt-rach-gam-xoai-mut-1785",
+        "evt-ngoc-hoi-dong-da-1789",
+        "evt-thanh-lap-nha-nguyen-1802",
+        "evt-cai-cach-minh-mang-1831"
+      ]
+    },
+    {
+      "id": "art-ch09",
+      "slug": "viet-nam-thoi-phap-thuoc-1858-1945",
+      "periodId": "ch-09",
+      "title": "Việt Nam thời Pháp thuộc (1858–1945): Thuộc địa hóa, Chuyển biến Xã hội và Các khuynh hướng Cứu nước",
+      "subtitle": "Từ tiếng súng Đà Nẵng và Hòa ước Patenôtre đến cấu trúc cai trị Liên bang Đông Dương, sự chuyển mình văn hóa – xã hội cận đại và hành trình tìm đường giải phóng dân tộc",
+      "timeframe": "1858–1945",
+      "location": "Đà Nẵng, Nam Kỳ, Bắc Kỳ, Trung Kỳ (Liên bang Đông Dương) và các địa bàn hoạt động hải ngoại",
+      "domains": [
+        "Chính trị & Nhà nước",
+        "Kinh tế & Thương mại",
+        "Xã hội & Pháp luật",
+        "Văn hóa & Tôn giáo",
+        "Quân sự & Bảo vệ lãnh thổ"
+      ],
+      "epistemicKind": "fact",
+      "verificationStatus": "verified_consensus",
+      "readingTimeMinutes": 14,
+      "wordCount": 3027,
+      "updatedAt": "2026-12-01",
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-chauban-nguyen",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-minh-mang",
+        "fig-phan-boi-chau",
+        "fig-phan-chau-trinh",
+        "fig-ho-chi-minh"
+      ],
+      "eventIds": [
+        "evt-phap-tan-cong-da-nang-1858",
+        "evt-hoa-uoc-patenotre-1884",
+        "evt-can-vuong-dong-du-duy-tan-1885",
+        "evt-thanh-lap-dcsvn-1930"
+      ]
+    },
+    {
+      "id": "art-ch10",
+      "slug": "viet-nam-tu-1945-den-nay",
+      "periodId": "ch-10",
+      "title": "Việt Nam từ năm 1945 đến nay: Độc lập, Thống nhất và Công cuộc Đổi Mới (Cập nhật nghiên cứu đến 2026)",
+      "subtitle": "Từ Tuyên ngôn Độc lập 2/9/1945, ba thập kỷ chiến tranh bảo vệ chủ quyền và thống nhất đất nước đến bốn thập kỷ Đổi Mới, hội nhập quốc tế và những thách thức thế kỷ XXI",
+      "timeframe": "1945 – 2026",
+      "location": "Toàn lãnh thổ Việt Nam và các diễn đàn ngoại giao quốc tế (Genève, Paris, ASEAN, WTO)",
+      "domains": [
+        "Chính trị & Nhà nước",
+        "Quân sự & Bảo vệ lãnh thổ",
+        "Ngoại giao & Hội nhập",
+        "Kinh tế & Thương mại",
+        "Xã hội & Pháp luật"
+      ],
+      "epistemicKind": "fact",
+      "verificationStatus": "needs_primary_check",
+      "readingTimeMinutes": 15,
+      "wordCount": 3221,
+      "updatedAt": "2026-12-01",
+      "sourceIds": [
+        "src-luutruqg-1945",
+        "src-hiepdinh-geneve-paris",
+        "src-doimoi-1986",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg",
+        "src-tapchi-ncls"
+      ],
+      "figureIds": [
+        "fig-ho-chi-minh",
+        "fig-vo-nguyen-giap"
+      ],
+      "eventIds": [
+        "evt-cach-mang-thang-tam-1945",
+        "evt-hiep-dinh-geneve-1954",
+        "evt-hiep-dinh-paris-1973",
+        "evt-thong-nhat-dat-nuoc-1975",
+        "evt-cong-cuoc-doi-moi-1986"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-hung-vuong",
+      "name": "Hùng Vương",
+      "periodId": "ch-02",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-nxukhxh-vanlang",
+        "src-khaoco-dongson",
+        "src-viensuhoc-lsvn"
+      ],
+      "relatedArticleIds": [
+        "art-ch-01",
+        "art-ch-02"
+      ]
+    },
+    {
+      "id": "fig-an-duong-vuong",
+      "name": "An Dương Vương",
+      "periodId": "ch-02",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-nxukhxh-vanlang",
+        "src-baotang-lsqg"
+      ],
+      "relatedArticleIds": [
+        "art-ch-02",
+        "art-ch-03"
+      ]
+    },
+    {
+      "id": "fig-hai-ba-trung",
+      "name": "Hai Bà Trưng",
+      "periodId": "ch-03",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ],
+      "relatedArticleIds": [
+        "art-ch-03"
+      ]
+    },
+    {
+      "id": "fig-ba-trieu",
+      "name": "Bà Triệu",
+      "periodId": "ch-03",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ],
+      "relatedArticleIds": [
+        "art-ch-03"
+      ]
+    },
+    {
+      "id": "fig-ly-bi",
+      "name": "Lý Bí",
+      "periodId": "ch-03",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch-03"
+      ]
+    },
+    {
+      "id": "fig-khuc-thua-du",
+      "name": "Khúc Thừa Dụ",
+      "periodId": "ch-03",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ],
+      "relatedArticleIds": [
+        "art-ch-03",
+        "art-ch-04"
+      ]
+    },
+    {
+      "id": "fig-ngo-quyen",
+      "name": "Ngô Quyền",
+      "periodId": "ch-03",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch-03",
+        "art-ch-04"
+      ]
+    },
+    {
+      "id": "fig-dinh-bo-linh",
+      "name": "Đinh Bộ Lĩnh",
+      "periodId": "ch-04",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ],
+      "relatedArticleIds": [
+        "art-ch-04",
+        "art-ch-05"
+      ]
+    },
+    {
+      "id": "fig-le-hoan",
+      "name": "Lê Hoàn",
+      "periodId": "ch-04",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch-04",
+        "art-ch-05"
+      ]
+    },
+    {
+      "id": "fig-ly-cong-uan",
+      "name": "Lý Công Uẩn",
+      "periodId": "ch-05",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ],
+      "relatedArticleIds": [
+        "art-ch-04",
+        "art-ch-05"
+      ]
+    },
+    {
+      "id": "fig-ly-thuong-kiet",
+      "name": "Lý Thường Kiệt",
+      "periodId": "ch-05",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch-05"
+      ]
+    },
+    {
+      "id": "fig-tran-quoc-tuan",
+      "name": "Trần Quốc Tuấn",
+      "periodId": "ch-05",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ],
+      "relatedArticleIds": [
+        "art-ch-05"
+      ]
+    },
+    {
+      "id": "fig-tran-nhan-tong",
+      "name": "Trần Nhân Tông",
+      "periodId": "ch-05",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch-05"
+      ]
+    },
+    {
+      "id": "fig-ho-quy-ly",
+      "name": "Hồ Quý Ly",
+      "periodId": "ch-06",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch06"
+      ]
+    },
+    {
+      "id": "fig-le-loi",
+      "name": "Lê Lợi",
+      "periodId": "ch-06",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-binhngo-daicao",
+        "src-viensuhoc-lsvn"
+      ],
+      "relatedArticleIds": [
+        "art-ch06",
+        "art-ch07"
+      ]
+    },
+    {
+      "id": "fig-nguyen-trai",
+      "name": "Nguyễn Trãi",
+      "periodId": "ch-06",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-binhngo-daicao",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch06",
+        "art-ch07"
+      ]
+    },
+    {
+      "id": "fig-le-thanh-tong",
+      "name": "Lê Thánh Tông",
+      "periodId": "ch-07",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-hongduc-quocluat",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch07"
+      ]
+    },
+    {
+      "id": "fig-mac-dang-dung",
+      "name": "Mạc Đăng Dung",
+      "periodId": "ch-07",
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch07"
+      ]
+    },
+    {
+      "id": "fig-nguyen-hoang",
+      "name": "Nguyễn Hoàng",
+      "periodId": "ch-07",
+      "sourceIds": [
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch07",
+        "art-ch08"
+      ]
+    },
+    {
+      "id": "fig-nguyen-hue",
+      "name": "Nguyễn Huệ",
+      "periodId": "ch-08",
+      "sourceIds": [
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch08"
+      ]
+    },
+    {
+      "id": "fig-nguyen-anh",
+      "name": "Nguyễn Ánh",
+      "periodId": "ch-08",
+      "sourceIds": [
+        "src-chauban-nguyen",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch08"
+      ]
+    },
+    {
+      "id": "fig-minh-mang",
+      "name": "Minh Mạng",
+      "periodId": "ch-08",
+      "sourceIds": [
+        "src-chauban-nguyen",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch08",
+        "art-ch09"
+      ]
+    },
+    {
+      "id": "fig-phan-boi-chau",
+      "name": "Phan Bội Châu",
+      "periodId": "ch-09",
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch09"
+      ]
+    },
+    {
+      "id": "fig-phan-chau-trinh",
+      "name": "Phan Châu Trinh",
+      "periodId": "ch-09",
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch09"
+      ]
+    },
+    {
+      "id": "fig-ho-chi-minh",
+      "name": "Hồ Chí Minh",
+      "periodId": "ch-10",
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-luutruqg-1945",
+        "src-hiepdinh-geneve-paris",
+        "src-viensuhoc-lsvn"
+      ],
+      "relatedArticleIds": [
+        "art-ch09",
+        "art-ch10"
+      ]
+    },
+    {
+      "id": "fig-vo-nguyen-giap",
+      "name": "Võ Nguyên Giáp",
+      "periodId": "ch-10",
+      "sourceIds": [
+        "src-luutruqg-1945",
+        "src-hiepdinh-geneve-paris",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ],
+      "relatedArticleIds": [
+        "art-ch10"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-son-vi-hoa-binh-bac-son",
+      "title": "Hệ thống văn hóa tiền sử Sơn Vi – Hòa Bình – Bắc Sơn",
+      "periodId": "ch-01",
+      "articleId": "art-ch-01",
+      "figureIds": [],
+      "sourceIds": [
+        "src-khaoco-dongson",
+        "src-baotang-lsqg",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-phung-nguyen-dong-son",
+      "title": "Chuỗi văn hóa kim khí Phùng Nguyên – Đồng Đậu – Gò Mun – Đông Sơn",
+      "periodId": "ch-01",
+      "articleId": "art-ch-01",
+      "figureIds": [],
+      "sourceIds": [
+        "src-khaoco-dongson",
+        "src-baotang-lsqg",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-nha-nuoc-van-lang",
+      "title": "Sự hình thành nhà nước sơ khai Văn Lang và truyền thống Hùng Vương",
+      "periodId": "ch-02",
+      "articleId": "art-ch-02",
+      "figureIds": [
+        "fig-hung-vuong"
+      ],
+      "sourceIds": [
+        "src-nxukhxh-vanlang",
+        "src-khaoco-dongson",
+        "src-dvsktt",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-thanh-co-loa-au-lac",
+      "title": "Nước Âu Lạc và việc xây dựng Thành Cổ Loa",
+      "periodId": "ch-02",
+      "articleId": "art-ch-02",
+      "figureIds": [
+        "fig-an-duong-vuong"
+      ],
+      "sourceIds": [
+        "src-nxukhxh-vanlang",
+        "src-baotang-lsqg",
+        "src-dvsktt",
+        "src-kdvstgcm"
+      ]
+    },
+    {
+      "id": "evt-trieu-da-bac-thuoc",
+      "title": "Triệu Đà thôn tính Âu Lạc và mở đầu thời kỳ Bắc thuộc",
+      "periodId": "ch-03",
+      "articleId": "art-ch-03",
+      "figureIds": [
+        "fig-an-duong-vuong"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "evt-khoi-nghia-hai-ba-trung",
+      "title": "Khởi nghĩa Hai Bà Trưng và chính quyền tự chủ Mê Linh",
+      "periodId": "ch-03",
+      "articleId": "art-ch-03",
+      "figureIds": [
+        "fig-hai-ba-trung"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-khoi-nghia-ba-trieu",
+      "title": "Khởi nghĩa Bà Triệu chống nhà Đông Ngô",
+      "periodId": "ch-03",
+      "articleId": "art-ch-03",
+      "figureIds": [
+        "fig-ba-trieu"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-nha-nuoc-van-xuan",
+      "title": "Khởi nghĩa Lý Bí và sự ra đời của Nhà nước Vạn Xuân",
+      "periodId": "ch-03",
+      "articleId": "art-ch-03",
+      "figureIds": [
+        "fig-ly-bi"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-khuc-thua-du-905",
+      "title": "Khúc Thừa Dụ giành quyền tự chủ tại Tĩnh Hải quân",
+      "periodId": "ch-03",
+      "articleId": "art-ch-03",
+      "figureIds": [
+        "fig-khuc-thua-du"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-chien-thang-bach-dang-938",
+      "title": "Chiến thắng Bạch Đằng năm 938 và bước ngoặt độc lập dân tộc",
+      "periodId": "ch-03",
+      "articleId": "art-ch-03",
+      "figureIds": [
+        "fig-ngo-quyen"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "evt-loan-12-su-quan-nha-dinh",
+      "title": "Dẹp Loạn 12 sứ quân và thành lập Nhà Đinh – Quốc hiệu Đại Cồ Việt",
+      "periodId": "ch-04",
+      "articleId": "art-ch-04",
+      "figureIds": [
+        "fig-dinh-bo-linh"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-tien-le-chong-tong-981",
+      "title": "Thành lập Nhà Tiền Lê và thắng lợi kháng chiến chống Tống lần thứ nhất",
+      "periodId": "ch-04",
+      "articleId": "art-ch-04",
+      "figureIds": [
+        "fig-le-hoan"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-chieu-doi-do-thang-long",
+      "title": "Lý Công Uẩn ban Chiếu dời đô từ Hoa Lư về Thăng Long",
+      "periodId": "ch-05",
+      "articleId": "art-ch-05",
+      "figureIds": [
+        "fig-ly-cong-uan"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "evt-khang-chien-chong-tong-1075-1077",
+      "title": "Cuộc kháng chiến chống Tống (1075–1077) và phòng tuyến sông Như Nguyệt",
+      "periodId": "ch-05",
+      "articleId": "art-ch-05",
+      "figureIds": [
+        "fig-ly-thuong-kiet"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-hoi-nghi-binh-than-dien-hong",
+      "title": "Hội nghị Bình Than (1282) và Hội nghị Diên Hồng (1284)",
+      "periodId": "ch-05",
+      "articleId": "art-ch-05",
+      "figureIds": [
+        "fig-tran-nhan-tong",
+        "fig-tran-quoc-tuan"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-chien-thang-bach-dang-1288",
+      "title": "Chiến thắng Bạch Đằng năm 1288 — Kết thúc ba lần kháng chiến chống Nguyên – Mông",
+      "periodId": "ch-05",
+      "articleId": "art-ch-05",
+      "figureIds": [
+        "fig-tran-quoc-tuan",
+        "fig-tran-nhan-tong"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "evt-nha-ho-cai-cach-1400",
+      "title": "Nhà Hồ thành lập và Chương trình cải cách Đại Ngu",
+      "periodId": "ch-06",
+      "articleId": "art-ch06",
+      "figureIds": [
+        "fig-ho-quy-ly"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "evt-minh-thuoc-1407",
+      "title": "Quân Minh xâm lược và Thời kỳ Minh thuộc",
+      "periodId": "ch-06",
+      "articleId": "art-ch06",
+      "figureIds": [
+        "fig-ho-quy-ly",
+        "fig-le-loi"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-binhngo-daicao",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-khoi-nghia-lam-son-1418",
+      "title": "Khởi nghĩa Lam Sơn và Hội thề Đông Quan",
+      "periodId": "ch-06",
+      "articleId": "art-ch06",
+      "figureIds": [
+        "fig-le-loi",
+        "fig-nguyen-trai"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-binhngo-daicao",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-luat-hong-duc-1483",
+      "title": "Ban hành Quốc triều hình luật (Bộ luật Hồng Đức) & Cải cách Lê Thánh Tông",
+      "periodId": "ch-07",
+      "articleId": "art-ch07",
+      "figureIds": [
+        "fig-le-thanh-tong"
+      ],
+      "sourceIds": [
+        "src-hongduc-quocluat",
+        "src-dvsktt",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-nam-bac-trieu-1527",
+      "title": "Nhà Mạc thành lập và Cục diện Nam – Bắc triều",
+      "periodId": "ch-07",
+      "articleId": "art-ch07",
+      "figureIds": [
+        "fig-mac-dang-dung",
+        "fig-nguyen-hoang"
+      ],
+      "sourceIds": [
+        "src-dvsktt",
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "evt-trinh-nguyen-phan-tranh-1627",
+      "title": "Trịnh – Nguyễn phân tranh và Tiến trình mở cõi Phương Nam",
+      "periodId": "ch-07",
+      "articleId": "art-ch07",
+      "figureIds": [
+        "fig-nguyen-hoang"
+      ],
+      "sourceIds": [
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "evt-rach-gam-xoai-mut-1785",
+      "title": "Chiến thắng Rạch Gầm – Xoài Mút",
+      "periodId": "ch-08",
+      "articleId": "art-ch08",
+      "figureIds": [
+        "fig-nguyen-hue",
+        "fig-nguyen-anh"
+      ],
+      "sourceIds": [
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "evt-ngoc-hoi-dong-da-1789",
+      "title": "Đại thắng Ngọc Hồi – Đống Đa (Tết Kỷ Dậu)",
+      "periodId": "ch-08",
+      "articleId": "art-ch08",
+      "figureIds": [
+        "fig-nguyen-hue"
+      ],
+      "sourceIds": [
+        "src-kdvstgcm",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "evt-thanh-lap-nha-nguyen-1802",
+      "title": "Nguyễn Ánh lên ngôi Gia Long, thành lập Vương triều Nguyễn",
+      "periodId": "ch-08",
+      "articleId": "art-ch08",
+      "figureIds": [
+        "fig-nguyen-anh"
+      ],
+      "sourceIds": [
+        "src-chauban-nguyen",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "evt-cai-cach-minh-mang-1831",
+      "title": "Cải cách hành chính toàn quốc thời Minh Mạng",
+      "periodId": "ch-08",
+      "articleId": "art-ch08",
+      "figureIds": [
+        "fig-minh-mang"
+      ],
+      "sourceIds": [
+        "src-chauban-nguyen",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-phap-tan-cong-da-nang-1858",
+      "title": "Liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng",
+      "periodId": "ch-09",
+      "articleId": "art-ch09",
+      "figureIds": [
+        "fig-minh-mang"
+      ],
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-chauban-nguyen",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-hoa-uoc-patenotre-1884",
+      "title": "Hòa ước Patenôtre xác lập chế độ bảo hộ của Pháp",
+      "periodId": "ch-09",
+      "articleId": "art-ch09",
+      "figureIds": [
+        "fig-phan-boi-chau",
+        "fig-phan-chau-trinh"
+      ],
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-can-vuong-dong-du-duy-tan-1885",
+      "title": "Từ Phong trào Cần Vương đến Đông Du và Duy Tân",
+      "periodId": "ch-09",
+      "articleId": "art-ch09",
+      "figureIds": [
+        "fig-phan-boi-chau",
+        "fig-phan-chau-trinh"
+      ],
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "evt-thanh-lap-dcsvn-1930",
+      "title": "Thành lập Đảng Cộng sản Việt Nam",
+      "periodId": "ch-09",
+      "articleId": "art-ch09",
+      "figureIds": [
+        "fig-ho-chi-minh"
+      ],
+      "sourceIds": [
+        "src-phapthuoc-nghiencuu",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-cach-mang-thang-tam-1945",
+      "title": "Cách mạng tháng Tám và Tuyên ngôn Độc lập 2/9/1945",
+      "periodId": "ch-10",
+      "articleId": "art-ch10",
+      "figureIds": [
+        "fig-ho-chi-minh",
+        "fig-vo-nguyen-giap"
+      ],
+      "sourceIds": [
+        "src-luutruqg-1945",
+        "src-viensuhoc-lsvn",
+        "src-baotang-lsqg"
+      ]
+    },
+    {
+      "id": "evt-hiep-dinh-geneve-1954",
+      "title": "Chiến thắng Điện Biên Phủ và Hiệp định Genève",
+      "periodId": "ch-10",
+      "articleId": "art-ch10",
+      "figureIds": [
+        "fig-ho-chi-minh",
+        "fig-vo-nguyen-giap"
+      ],
+      "sourceIds": [
+        "src-hiepdinh-geneve-paris",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    },
+    {
+      "id": "evt-hiep-dinh-paris-1973",
+      "title": "Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam",
+      "periodId": "ch-10",
+      "articleId": "art-ch10",
+      "figureIds": [
+        "fig-vo-nguyen-giap"
+      ],
+      "sourceIds": [
+        "src-hiepdinh-geneve-paris",
+        "src-viensuhoc-lsvn"
+      ]
+    },
+    {
+      "id": "evt-thong-nhat-dat-nuoc-1975",
+      "title": "Chiến dịch Hồ Chí Minh và Thống nhất đất nước",
+      "periodId": "ch-10",
+      "articleId": "art-ch10",
+      "figureIds": [
+        "fig-vo-nguyen-giap"
+      ],
+      "sourceIds": [
+        "src-viensuhoc-lsvn",
+        "src-hiepdinh-geneve-paris"
+      ]
+    },
+    {
+      "id": "evt-cong-cuoc-doi-moi-1986",
+      "title": "Đại hội VI và Khởi xướng Công cuộc Đổi Mới",
+      "periodId": "ch-10",
+      "articleId": "art-ch10",
+      "figureIds": [],
+      "sourceIds": [
+        "src-doimoi-1986",
+        "src-viensuhoc-lsvn",
+        "src-tapchi-ncls"
+      ]
+    }
+  ]
+}

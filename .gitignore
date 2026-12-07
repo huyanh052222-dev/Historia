@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+server/dist/
+
+# Environment secrets (keep .env.example, never commit real .env)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Local database & uploaded files
+server/data/
+server/uploads/
+
+# OS / editor
+.DS_Store
+*.log

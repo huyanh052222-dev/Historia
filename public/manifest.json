@@ -1,0 +1,10 @@
+{
+  "name": "Thư viện Lịch sử Việt Nam — Vietnam History Library",
+  "short_name": "Lịch sử Việt Nam",
+  "description": "Thư viện lưu trữ số và không gian nghiên cứu cá nhân về lịch sử Việt Nam từ Tiền sử đến Hiện đại.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#2c241b",
+  "lang": "vi"
+}

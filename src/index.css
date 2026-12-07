@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   Vietnam History Library — 6-Theme Archival Design System
+   3 Curated Historical Palettes (ivory | heritage | burgundy) x 2 Modes (light | dark)
+   Unified semantic tokens: --bg, --surface, --surface-elevated, --primary,
+   --secondary, --text, --muted, --border, --accent, --card, --hover, --active
+   ========================================================================== */
+
+/* 1. Classic Ivory — Light (Default) */
+:root,
+[data-theme-color="ivory"][data-theme-mode="light"] {
+  --bg: #f8f4ec;
+  --surface: #fffdf8;
+  --surface-elevated: #f1eadc;
+  --card: #fffdf8;
+  --hover: #ede5d4;
+  --active: #e5dac4;
+
+  --primary: #5c4028;
+  --secondary: #7c5c3e;
+  --accent: #5c4028;
+  --accent-hover: #432d1b;
+  --accent-soft: #efe7da;
+  --accent-border: #cbb99e;
+
+  --text: #221b14;
+  --ink-secondary: #4d4033;
+  --muted: #726455;
+
+  --border: #dfd6c5;
+  --border-strong: #c4b69d;
+
+  --seal: #8b2e24;
+  --seal-soft: #f6eae7;
+
+  /* Epistemic tones */
+  --ep-fact-fg: #1d5740;
+  --ep-fact-bg: #e9f2ec;
+  --ep-fact-bd: #bdd5c7;
+
+  --ep-hyp-fg: #224a78;
+  --ep-hyp-bg: #eaf0f7;
+  --ep-hyp-bd: #bfd0e4;
+
+  --ep-leg-fg: #7a5012;
+  --ep-leg-bg: #f7eedc;
+  --ep-leg-bd: #e0c99e;
+
+  --ep-deb-fg: #872b22;
+  --ep-deb-bg: #f7eae8;
+  --ep-deb-bd: #e0bfba;
+
+  --ep-chk-fg: #66501f;
+  --ep-chk-bg: #f3ede0;
+  --ep-chk-bd: #d9caa8;
+}
+
+/* 2. Classic Ivory — Dark */
+[data-theme-color="ivory"][data-theme-mode="dark"] {
+  --bg: #161310;
+  --surface: #1e1a16;
+  --surface-elevated: #27221c;
+  --card: #1e1a16;
+  --hover: #2d2720;
+  --active: #372f26;
+
+  --primary: #d1b08a;
+  --secondary: #b5946f;
+  --accent: #d1b08a;
+  --accent-hover: #e2c6a4;
+  --accent-soft: #2b231a;
+  --accent-border: #4e3f2f;
+
+  --text: #ece5d8;
+  --ink-secondary: #bfb5a4;
+  --muted: #938878;
+
+  --border: #312a23;
+  --border-strong: #483e34;
+
+  --seal: #de8578;
+  --seal-soft: #2f1f1d;
+
+  --ep-fact-fg: #7cc4a5;
+  --ep-fact-bg: #172a22;
+  --ep-fact-bd: #28493c;
+
+  --ep-hyp-fg: #8db5e3;
+  --ep-hyp-bg: #192534;
+  --ep-hyp-bd: #2b415a;
+
+  --ep-leg-fg: #e2b86e;
+  --ep-leg-bg: #2d2416;
+  --ep-leg-bd: #4e3e24;
+
+  --ep-deb-fg: #e38c80;
+  --ep-deb-bg: #301d1b;
+  --ep-deb-bd: #52322e;
+
+  --ep-chk-fg: #d1ba7e;
+  --ep-chk-bg: #292418;
+  --ep-chk-bd: #483f29;
+}
+
+/* 3. Heritage Green — Light */
+[data-theme-color="heritage"][data-theme-mode="light"] {
+  --bg: #f4f6f2;
+  --surface: #fbfcf9;
+  --surface-elevated: #e8ede6;
+  --card: #fbfcf9;
+  --hover: #e3eae1;
+  --active: #d6e1d4;
+
+  --primary: #214e3d;
+  --secondary: #3a6b57;
+  --accent: #214e3d;
+  --accent-hover: #16382b;
+  --accent-soft: #e4efe9;
+  --accent-border: #b3cebf;
+
+  --text: #17201c;
+  --ink-secondary: #3e4d46;
+  --muted: #627069;
+
+  --border: #d5ded7;
+  --border-strong: #b4c2b8;
+
+  --seal: #8b3228;
+  --seal-soft: #f6ecea;
+
+  --ep-fact-fg: #1b5941;
+  --ep-fact-bg: #e4f2eb;
+  --ep-fact-bd: #b6d8c7;
+
+  --ep-hyp-fg: #214b7a;
+  --ep-hyp-bg: #e8f0f8;
+  --ep-hyp-bd: #bcd0e6;
+
+  --ep-leg-fg: #7a5315;
+  --ep-leg-bg: #f7f0e1;
+  --ep-leg-bd: #dfd0a9;
+
+  --ep-deb-fg: #892e24;
+  --ep-deb-bg: #f7ebe9;
+  --ep-deb-bd: #e0c2be;
+
+  --ep-chk-fg: #625222;
+  --ep-chk-bg: #f2efe3;
+  --ep-chk-bd: #d6ceae;
+}
+
+/* 4. Heritage Green — Dark */
+[data-theme-color="heritage"][data-theme-mode="dark"] {
+  --bg: #101614;
+  --surface: #161f1c;
+  --surface-elevated: #1e2a26;
+  --card: #161f1c;
+  --hover: #24322d;
+  --active: #2c3d37;
+
+  --primary: #7ec2a6;
+  --secondary: #62a58a;
+  --accent: #7ec2a6;
+  --accent-hover: #9cd4bd;
+  --accent-soft: #182b24;
+  --accent-border: #2c4e41;
+
+  --text: #e3ece7;
+  --ink-secondary: #b0bfb7;
+  --muted: #82938b;
+
+  --border: #26342f;
+  --border-strong: #394c45;
+
+  --seal: #de8478;
+  --seal-soft: #2d1e1d;
+
+  --ep-fact-fg: #7ec9aa;
+  --ep-fact-bg: #162b23;
+  --ep-fact-bd: #294c3e;
+
+  --ep-hyp-fg: #8bb5e2;
+  --ep-hyp-bg: #172534;
+  --ep-hyp-bd: #2a425b;
+
+  --ep-leg-fg: #dfb76d;
+  --ep-leg-bg: #2a2315;
+  --ep-leg-bd: #4a3c24;
+
+  --ep-deb-fg: #e28b80;
+  --ep-deb-bg: #2e1d1b;
+  --ep-deb-bd: #50312d;
+
+  --ep-chk-fg: #cfb97c;
+  --ep-chk-bg: #262317;
+  --ep-chk-bd: #443e28;
+}
+
+/* 5. Royal Burgundy — Light */
+[data-theme-color="burgundy"][data-theme-mode="light"] {
+  --bg: #faf5f1;
+  --surface: #fffcfa;
+  --surface-elevated: #f3e9e2;
+  --card: #fffcfa;
+  --hover: #efe3da;
+  --active: #e6d5c9;
+
+  --primary: #73232e;
+  --secondary: #92673d;
+  --accent: #73232e;
+  --accent-hover: #561821;
+  --accent-soft: #f6e7e9;
+  --accent-border: #d8b4ba;
+
+  --text: #221719;
+  --ink-secondary: #513f42;
+  --muted: #766366;
+
+  --border: #e4d6d1;
+  --border-strong: #cab6af;
+
+  --seal: #8f6232;
+  --seal-soft: #f6efe4;
+
+  --ep-fact-fg: #1d5740;
+  --ep-fact-bg: #eaf3ee;
+  --ep-fact-bd: #bed6c8;
+
+  --ep-hyp-fg: #224a78;
+  --ep-hyp-bg: #ebf1f8;
+  --ep-hyp-bd: #c0d2e6;
+
+  --ep-leg-fg: #7d5214;
+  --ep-leg-bg: #f8efde;
+  --ep-leg-bd: #e1cba0;
+
+  --ep-deb-fg: #7b222e;
+  --ep-deb-bg: #f7e8ea;
+  --ep-deb-bd: #deb9bf;
+
+  --ep-chk-fg: #69501e;
+  --ep-chk-bg: #f5eee0;
+  --ep-chk-bd: #dbcba9;
+}
+
+/* 6. Royal Burgundy — Dark */
+[data-theme-color="burgundy"][data-theme-mode="dark"] {
+  --bg: #171113;
+  --surface: #20171a;
+  --surface-elevated: #2a1f23;
+  --card: #20171a;
+  --hover: #312429;
+  --active: #3c2b31;
+
+  --primary: #d98892;
+  --secondary: #c9a372;
+  --accent: #d98892;
+  --accent-hover: #e7a4ac;
+  --accent-soft: #311d21;
+  --accent-border: #59353c;
+
+  --text: #efe5e3;
+  --ink-secondary: #c2b2b0;
+  --muted: #968584;
+
+  --border: #36282c;
+  --border-strong: #4e3b41;
+
+  --seal: #d4ae79;
+  --seal-soft: #2e261b;
+
+  --ep-fact-fg: #7cc4a5;
+  --ep-fact-bg: #172a22;
+  --ep-fact-bd: #28493c;
+
+  --ep-hyp-fg: #8db5e3;
+  --ep-hyp-bg: #192534;
+  --ep-hyp-bd: #2b415a;
+
+  --ep-leg-fg: #e2b86e;
+  --ep-leg-bg: #2d2416;
+  --ep-leg-bd: #4e3e24;
+
+  --ep-deb-fg: #e4919b;
+  --ep-deb-bg: #321d21;
+  --ep-deb-bd: #563239;
+
+  --ep-chk-fg: #d1ba7e;
+  --ep-chk-bg: #292418;
+  --ep-chk-bd: #483f29;
+}
+
+/* Unified Backwards-Compatible Aliases */
+:root,
+[data-theme-color] {
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-subtle: var(--surface-elevated);
+  --bg-elevated: var(--surface-elevated);
+  --ink-primary: var(--text);
+  --ink-muted: var(--muted);
+}
+
+/* Reading prose size scale */
+:root,
+[data-font-size="medium"] {
+  --prose-size: 1.125rem;
+  --prose-leading: 1.85;
+}
+
+[data-font-size="small"] {
+  --prose-size: 1rem;
+  --prose-leading: 1.82;
+}
+
+[data-font-size="large"] {
+  --prose-size: 1.25rem;
+  --prose-leading: 1.88;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* Long-form archival prose styling */
+.article-prose {
+  max-width: 68ch;
+  font-size: var(--prose-size);
+  line-height: var(--prose-leading);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+[data-serif-body="false"] .article-prose {
+  font-family: var(--font-sans);
+  line-height: 1.8;
+}
+
+.article-prose p {
+  margin-top: 0;
+  margin-bottom: 1.35em;
+}
+
+.article-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-catalog {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar for chronological rails */
+.archival-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.archival-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.archival-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.archival-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

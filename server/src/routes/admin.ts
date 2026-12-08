@@ -194,8 +194,8 @@ export function createAdminRouter(db: DbClient, config: AppConfig): Router {
         await tx.execute(
           `INSERT INTO users (
              id, username, username_normalized, email, email_normalized,
-             password_hash, email_verified, role, created_at, updated_at
-           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+             password_hash, email_verified, account_status, role, created_at, updated_at
+           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
           [
             id,
             username,
@@ -204,6 +204,7 @@ export function createAdminRouter(db: DbClient, config: AppConfig): Router {
             emailNormalized,
             passwordHash,
             emailVerified ? 1 : 0,
+            emailVerified ? 'ACTIVE' : 'PENDING_VERIFICATION',
             role,
             nowIso,
             nowIso,
@@ -298,6 +299,9 @@ export function createAdminRouter(db: DbClient, config: AppConfig): Router {
       if (parsed.data.emailVerified !== undefined) {
         sets.push(`email_verified = $${params.length + 1}`);
         params.push(parsed.data.emailVerified ? 1 : 0);
+        // Keep the lifecycle status in sync with the verification flag.
+        sets.push(`account_status = $${params.length + 2}`);
+        params.push(parsed.data.emailVerified ? 'ACTIVE' : 'PENDING_VERIFICATION');
       }
       if (parsed.data.password) {
         sets.push(`password_hash = $${params.length + 1}`);

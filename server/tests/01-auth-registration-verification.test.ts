@@ -244,7 +244,10 @@ describe('1 & 2. Registration, Password Policy & Email Verification Security', (
   });
 
   it('does NOT mount /api/dev/outbox and does NOT persist raw tokens in email_outbox_logs in production mode', async () => {
-    const prodCtx = await createTestContext({ nodeEnv: 'production' });
+    const prodCtx = await createTestContext({
+      nodeEnv: 'production',
+      otpHashSecret: 'test-prod-otp-secret-0123456789',
+    });
     try {
       const { app, db } = prodCtx.instance;
 

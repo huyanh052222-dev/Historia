@@ -486,11 +486,11 @@ export const AdminDashboardPage: React.FC = () => {
 /* ---------- small presentational helpers ---------- */
 
 const btnPrimary =
-  'inline-flex cursor-pointer items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex cursor-pointer items-center justify-center gap-1.5 bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50';
 const btnGhost =
   'inline-flex cursor-pointer items-center justify-center gap-1.5 border px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40';
 const btnDanger =
-  'inline-flex cursor-pointer items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex cursor-pointer items-center justify-center gap-1.5 bg-[var(--ep-deb-fg)] px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50';
 const inputCls =
   'w-full border px-3 py-2 text-sm';
 

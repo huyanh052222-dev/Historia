@@ -10,6 +10,23 @@ const PROJECT_ROOT = path.resolve(SERVER_ROOT, '..');
 dotenv.config({ path: path.join(PROJECT_ROOT, '.env') });
 dotenv.config({ path: path.join(SERVER_ROOT, '.env') });
 
+// A 6-digit OTP has only 10^6 possibilities, so its stored hash must be keyed with
+// a server secret (HMAC). In production this comes from OTP_HASH_SECRET and the app
+// refuses to boot without it; outside production a fixed dev secret keeps local
+// testing and the in-memory test suite working without extra setup.
+function resolveOtpHashSecret(isProd: boolean): string {
+  const fromEnv = (process.env.OTP_HASH_SECRET ?? '').trim();
+  if (fromEnv.length >= 16) {
+    return fromEnv;
+  }
+  if (isProd) {
+    throw new Error(
+      'OTP_HASH_SECRET (min 16 chars) must be set in production to secure email OTP hashing.'
+    );
+  }
+  return fromEnv.length > 0 ? fromEnv : 'dev-insecure-otp-hmac-secret-change-me';
+}
+
 export interface AppConfig {
   nodeEnv: string;
   isProd: boolean;
@@ -25,6 +42,9 @@ export interface AppConfig {
   verificationTokenTtlMinutes: number;
   emailCodeTtlMinutes: number;
   emailCodeMaxAttempts: number;
+  emailCodeResendCooldownSeconds: number;
+  otpHashSecret: string;
+  exposeOtpInResponse: boolean;
   resetTokenTtlMinutes: number;
   maxFailedLoginAttempts: number;
   lockoutMinutes: number;
@@ -83,9 +103,15 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
       overrides.verificationTokenTtlMinutes ??
       Number(process.env.VERIFICATION_TOKEN_TTL_MINUTES ?? 60),
     emailCodeTtlMinutes:
-      overrides.emailCodeTtlMinutes ?? Number(process.env.EMAIL_CODE_TTL_MINUTES ?? 10),
+      overrides.emailCodeTtlMinutes ?? Number(process.env.EMAIL_CODE_TTL_MINUTES ?? 5),
     emailCodeMaxAttempts:
-      overrides.emailCodeMaxAttempts ?? Number(process.env.EMAIL_CODE_MAX_ATTEMPTS ?? 8),
+      overrides.emailCodeMaxAttempts ?? Number(process.env.EMAIL_CODE_MAX_ATTEMPTS ?? 5),
+    emailCodeResendCooldownSeconds:
+      overrides.emailCodeResendCooldownSeconds ??
+      Number(process.env.EMAIL_CODE_RESEND_COOLDOWN_SECONDS ?? 60),
+    otpHashSecret: overrides.otpHashSecret ?? resolveOtpHashSecret(isProd),
+    exposeOtpInResponse:
+      overrides.exposeOtpInResponse ?? process.env.EXPOSE_OTP_IN_RESPONSE === 'true',
     resetTokenTtlMinutes:
       overrides.resetTokenTtlMinutes ?? Number(process.env.RESET_TOKEN_TTL_MINUTES ?? 30),
     maxFailedLoginAttempts:

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { Router, type Request, type Response } from 'express';
+import { Router, type NextFunction, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import type { AppConfig } from '../config.js';
@@ -8,6 +8,7 @@ import {
   generateNumericOtp,
   generateOpaqueToken,
   hashPassword,
+  hmacHex,
   safeEqual,
   sanitizePlainText,
   sha256Hex,
@@ -52,13 +53,15 @@ const verifyEmailSchema = z.object({
   token: z.string().trim().min(32, 'Mã xác thực không hợp lệ.').max(256),
 });
 
-const verifyEmailCodeSchema = z.object({
-  email: z.string().trim().email('Địa chỉ email không hợp lệ.').max(254),
-  code: z
-    .string()
-    .trim()
-    .regex(/^\d{6}$/, 'Mã xác thực phải gồm đúng 6 chữ số.'),
-});
+const verifyEmailCodeSchema = z
+  .object({
+    email: z.string().trim().email('Địa chỉ email không hợp lệ.').max(254),
+    code: z.string().trim().regex(/^\d{6}$/, 'Mã xác thực phải gồm đúng 6 chữ số.').optional(),
+    otp: z.string().trim().regex(/^\d{6}$/, 'Mã xác thực phải gồm đúng 6 chữ số.').optional(),
+  })
+  .refine((data) => Boolean(data.code || data.otp), {
+    message: 'Mã xác thực phải gồm đúng 6 chữ số.',
+  });
 
 const emailOnlySchema = z.object({
   email: z.string().trim().email('Địa chỉ email không hợp lệ.').max(254),
@@ -86,6 +89,14 @@ async function getDummyHash(isTest: boolean): Promise<string> {
     cachedDummyHash = await hashPassword('Dummy!Password#9999', isTest);
   }
   return cachedDummyHash;
+}
+
+// Masks an email for display in responses (e.g. "alice@gmail.com" -> "a***@gmail.com")
+// so registration/resend can confirm the target without leaking the full address.
+function maskEmail(email: string): string {
+  const [local = '', domain = ''] = email.split('@');
+  const head = local.slice(0, 1);
+  return `${head}***@${domain}`;
 }
 
 export function createAuthRouter(
@@ -190,7 +201,7 @@ export function createAuthRouter(
 
       // Short-lived 6-digit numeric code (mandatory registration step)
       const otpCode = generateNumericOtp(6);
-      const codeHash = sha256Hex(otpCode);
+      const codeHash = hmacHex(otpCode, config.otpHashSecret);
       const codeExpiresAt = new Date(
         now.getTime() + config.emailCodeTtlMinutes * 60 * 1000
       ).toISOString();
@@ -199,8 +210,8 @@ export function createAuthRouter(
         await tx.execute(
           `INSERT INTO users (
             id, username, username_normalized, email, email_normalized,
-            password_hash, email_verified, created_at, updated_at
-          ) VALUES ($1, $2, $3, $4, $5, $6, 0, $7, $8)`,
+            password_hash, email_verified, account_status, created_at, updated_at
+          ) VALUES ($1, $2, $3, $4, $5, $6, 0, 'PENDING_VERIFICATION', $7, $8)`,
           [userId, username, usernameNormalized, email, emailNormalized, passwordHash, nowIso, nowIso]
         );
 
@@ -245,12 +256,17 @@ export function createAuthRouter(
         requiresEmailVerification: true,
         verificationMethod: 'email-code',
         codeExpiresMinutes: config.emailCodeTtlMinutes,
-        ...(config.isProd ? {} : { debugVerificationCode: otpCode }),
+        resendCooldownSeconds: config.emailCodeResendCooldownSeconds,
+        email: maskEmail(email),
+        // The OTP itself is only ever delivered by email. It is returned in the API
+        // response solely when an operator explicitly opts in (local convenience).
+        ...(config.exposeOtpInResponse ? { debugVerificationCode: otpCode } : {}),
         user: {
           id: userId,
           username,
           email,
           emailVerified: false,
+          accountStatus: 'PENDING_VERIFICATION',
         },
       });
     } catch (err) {
@@ -325,7 +341,7 @@ export function createAuthRouter(
         );
         await tx.execute(
           `UPDATE users
-           SET email_verified = 1, email_verified_at = $1, updated_at = $2
+           SET email_verified = 1, email_verified_at = $1, account_status = 'ACTIVE', updated_at = $2
            WHERE id = $3`,
           [nowIso, nowIso, tokenRow.user_id]
         );
@@ -340,8 +356,8 @@ export function createAuthRouter(
     }
   });
 
-  // POST /api/auth/verify-email-code
-  router.post('/verify-email-code', authRateLimiter, async (req: Request, res: Response, next) => {
+  // POST /api/auth/verify-email-code  (alias: POST /api/auth/verify-otp)
+  const verifyEmailCodeHandler = async (req: Request, res: Response, next: NextFunction) => {
     try {
       const parsed = verifyEmailCodeSchema.safeParse(req.body);
       if (!parsed.success) {
@@ -355,96 +371,120 @@ export function createAuthRouter(
       }
 
       const emailNormalized = parsed.data.email.toLowerCase();
-      const inputHash = sha256Hex(parsed.data.code);
+      const otp = (parsed.data.code ?? parsed.data.otp)!;
+      const inputHash = hmacHex(otp, config.otpHashSecret);
       const nowIso = new Date().toISOString();
 
-      const genericInvalid = {
-        error: {
-          code: 'INVALID_CODE',
-          message: 'Mã xác thực không đúng. Vui lòng kiểm tra lại và nhập mã 6 chữ số vừa được gửi.',
-        },
-      };
-
-      const tokenRow = await db.queryOne<{
-        id: string;
-        user_id: string;
-        code_hash: string;
-        code_expires_at: string;
-        code_attempts: number;
-      }>(
-        `SELECT t.id, t.user_id, t.code_hash, t.code_expires_at, t.code_attempts
-         FROM email_verification_tokens t
-         JOIN users u ON u.id = t.user_id
-         WHERE u.email_normalized = $1
-           AND t.used_at IS NULL
-           AND t.code_hash IS NOT NULL
-         ORDER BY t.created_at DESC
-         LIMIT 1`,
-        [emailNormalized]
-      );
-
-      // Unknown email and no-active-code collapse to the same response (no enumeration oracle).
-      if (!tokenRow) {
-        res.status(400).json(genericInvalid);
-        return;
-      }
-
-      if (!tokenRow.code_expires_at || tokenRow.code_expires_at <= nowIso) {
-        res.status(400).json({
-          error: {
-            code: 'CODE_EXPIRED',
-            message: 'Mã xác thực đã hết hạn. Vui lòng yêu cầu gửi lại mã mới.',
-          },
-        });
-        return;
-      }
-
-      if (Number(tokenRow.code_attempts) >= config.emailCodeMaxAttempts) {
-        // Too many wrong guesses: invalidate and require a fresh code via resend.
-        await db.execute(`UPDATE email_verification_tokens SET used_at = $1 WHERE id = $2`, [
-          nowIso,
-          tokenRow.id,
-        ]);
-        res.status(400).json({
-          error: {
-            code: 'CODE_TOO_MANY_ATTEMPTS',
-            message: 'Bạn đã nhập sai mã quá nhiều lần. Vui lòng gửi lại mã mới.',
-          },
-        });
-        return;
-      }
-
-      if (!safeEqual(inputHash, tokenRow.code_hash)) {
-        await db.execute(
-          `UPDATE email_verification_tokens SET code_attempts = code_attempts + 1 WHERE id = $1`,
-          [tokenRow.id]
+      // Unknown email, no active code, wrong code and lost-race all collapse to the
+      // same INVALID_CODE response so callers cannot enumerate accounts or probe state.
+      const outcome = await db.transaction(async (tx) => {
+        const row = await tx.queryOne<{
+          id: string;
+          user_id: string;
+          code_hash: string;
+          code_expires_at: string | null;
+          code_attempts: number;
+        }>(
+          `SELECT t.id, t.user_id, t.code_hash, t.code_expires_at, t.code_attempts
+           FROM email_verification_tokens t
+           JOIN users u ON u.id = t.user_id
+           WHERE u.email_normalized = $1
+             AND t.used_at IS NULL
+             AND t.code_hash IS NOT NULL
+           ORDER BY t.created_at DESC
+           LIMIT 1`,
+          [emailNormalized]
         );
-        res.status(400).json(genericInvalid);
-        return;
-      }
 
-      await db.transaction(async (tx) => {
+        if (!row) {
+          return { status: 'invalid' as const };
+        }
+
+        if (!row.code_expires_at || row.code_expires_at <= nowIso) {
+          return { status: 'expired' as const };
+        }
+
+        if (Number(row.code_attempts) >= config.emailCodeMaxAttempts) {
+          await tx.execute(
+            `UPDATE email_verification_tokens SET used_at = $1 WHERE id = $2 AND used_at IS NULL`,
+            [nowIso, row.id]
+          );
+          return { status: 'too_many' as const };
+        }
+
+        if (!safeEqual(inputHash, row.code_hash)) {
+          await tx.execute(
+            `UPDATE email_verification_tokens SET code_attempts = code_attempts + 1 WHERE id = $1`,
+            [row.id]
+          );
+          return { status: 'invalid' as const };
+        }
+
+        // Correct code: consume it atomically. The `used_at IS NULL` guard means only
+        // one of several concurrent correct submissions can flip it and win the race.
+        const consumed = await tx.execute(
+          `UPDATE email_verification_tokens SET used_at = $1 WHERE id = $2 AND used_at IS NULL`,
+          [nowIso, row.id]
+        );
+        if (consumed.rowCount !== 1) {
+          return { status: 'invalid' as const };
+        }
+
         await tx.execute(
-          `UPDATE email_verification_tokens SET used_at = $1 WHERE user_id = $2 AND used_at IS NULL`,
-          [nowIso, tokenRow.user_id]
+          `UPDATE users
+           SET email_verified = 1, email_verified_at = $1, account_status = 'ACTIVE', updated_at = $2
+           WHERE id = $3`,
+          [nowIso, nowIso, row.user_id]
         );
-        await tx.execute(
-          `UPDATE users SET email_verified = 1, email_verified_at = $1, updated_at = $2 WHERE id = $3`,
-          [nowIso, nowIso, tokenRow.user_id]
-        );
+        return { status: 'ok' as const };
       });
 
-      res.json({
-        verified: true,
-        message: 'Xác thực email thành công. Tài khoản của bạn đã được kích hoạt.',
-      });
+      switch (outcome.status) {
+        case 'ok':
+          res.json({
+            verified: true,
+            message: 'Xác thực email thành công. Tài khoản của bạn đã được kích hoạt.',
+          });
+          return;
+        case 'expired':
+          res.status(400).json({
+            error: {
+              code: 'CODE_EXPIRED',
+              message: 'Mã xác thực đã hết hạn. Vui lòng yêu cầu gửi lại mã mới.',
+            },
+          });
+          return;
+        case 'too_many':
+          res.status(400).json({
+            error: {
+              code: 'CODE_TOO_MANY_ATTEMPTS',
+              message: 'Bạn đã nhập sai mã quá nhiều lần. Vui lòng gửi lại mã mới.',
+            },
+          });
+          return;
+        default:
+          res.status(400).json({
+            error: {
+              code: 'INVALID_CODE',
+              message:
+                'Mã xác thực không đúng. Vui lòng kiểm tra lại và nhập mã 6 chữ số vừa được gửi.',
+            },
+          });
+      }
     } catch (err) {
       next(err);
     }
-  });
+  };
 
-  // POST /api/auth/resend-verification
-  router.post('/resend-verification', resendRateLimiter, async (req: Request, res: Response, next) => {
+  router.post('/verify-email-code', authRateLimiter, verifyEmailCodeHandler);
+  router.post('/verify-otp', authRateLimiter, verifyEmailCodeHandler);
+
+  // POST /api/auth/resend-verification  (alias: POST /api/auth/resend-otp)
+  const resendVerificationHandler = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) => {
     try {
       const parsed = emailOnlySchema.safeParse(req.body);
       if (!parsed.success) {
@@ -473,8 +513,9 @@ export function createAuthRouter(
         [emailNormalized]
       );
 
+      // Unknown or already-verified: identical generic response (no enumeration oracle).
       if (!user || Number(user.email_verified) === 1) {
-        res.json({ message: genericMessage });
+        res.json({ message: genericMessage, cooldownSecondsRemaining: 0 });
         return;
       }
 
@@ -488,8 +529,28 @@ export function createAuthRouter(
         [user.id, oneHourAgoIso]
       );
       if (Number(recentCountRow?.cnt ?? 0) >= config.rateLimits.resendMax + 1) {
-        res.json({ message: genericMessage });
+        res.json({ message: genericMessage, cooldownSecondsRemaining: 0 });
         return;
+      }
+
+      // Enforce a minimum wait between sends. The newest token's created_at is the
+      // last send timestamp; a response within the cooldown suppresses the email but
+      // keeps the same 200 status and message so the caller cannot enumerate accounts.
+      const lastSend = await db.queryOne<{ created_at: string }>(
+        `SELECT created_at
+         FROM email_verification_tokens
+         WHERE user_id = $1
+         ORDER BY created_at DESC
+         LIMIT 1`,
+        [user.id]
+      );
+      if (lastSend) {
+        const elapsedSec = (Date.now() - Date.parse(lastSend.created_at)) / 1000;
+        if (elapsedSec < config.emailCodeResendCooldownSeconds) {
+          const remaining = Math.ceil(config.emailCodeResendCooldownSeconds - elapsedSec);
+          res.json({ message: genericMessage, cooldownSecondsRemaining: remaining });
+          return;
+        }
       }
 
       const now = new Date();
@@ -500,25 +561,24 @@ export function createAuthRouter(
         now.getTime() + config.verificationTokenTtlMinutes * 60 * 1000
       ).toISOString();
       const otpCode = generateNumericOtp(6);
-      const codeHash = sha256Hex(otpCode);
+      const codeHash = hmacHex(otpCode, config.otpHashSecret);
       const codeExpiresAt = new Date(
         now.getTime() + config.emailCodeTtlMinutes * 60 * 1000
       ).toISOString();
 
-      await db.execute(
-        `INSERT INTO email_verification_tokens (
-          id, user_id, token_hash, expires_at, code_hash, code_expires_at, code_attempts, created_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, 0, $7)`,
-        [
-          crypto.randomUUID(),
-          user.id,
-          tokenHash,
-          expiresAt,
-          codeHash,
-          codeExpiresAt,
-          nowIso,
-        ]
-      );
+      await db.transaction(async (tx) => {
+        // Invalidate every prior active code so the old OTP stops working immediately.
+        await tx.execute(
+          `UPDATE email_verification_tokens SET used_at = $1 WHERE user_id = $2 AND used_at IS NULL`,
+          [nowIso, user.id]
+        );
+        await tx.execute(
+          `INSERT INTO email_verification_tokens (
+            id, user_id, token_hash, expires_at, code_hash, code_expires_at, code_attempts, created_at
+          ) VALUES ($1, $2, $3, $4, $5, $6, 0, $7)`,
+          [crypto.randomUUID(), user.id, tokenHash, expiresAt, codeHash, codeExpiresAt, nowIso]
+        );
+      });
 
       await emailService.sendVerificationEmail({
         userId: user.id,
@@ -532,12 +592,18 @@ export function createAuthRouter(
 
       res.json({
         message: genericMessage,
-        ...(config.isProd ? {} : { debugVerificationCode: otpCode }),
+        cooldownSecondsRemaining: 0,
+        codeExpiresMinutes: config.emailCodeTtlMinutes,
+        resendCooldownSeconds: config.emailCodeResendCooldownSeconds,
+        ...(config.exposeOtpInResponse ? { debugVerificationCode: otpCode } : {}),
       });
     } catch (err) {
       next(err);
     }
-  });
+  };
+
+  router.post('/resend-verification', resendRateLimiter, resendVerificationHandler);
+  router.post('/resend-otp', resendRateLimiter, resendVerificationHandler);
 
   // POST /api/auth/login
   router.post('/login', authRateLimiter, async (req: Request, res: Response, next) => {
@@ -569,10 +635,11 @@ export function createAuthRouter(
         email: string;
         password_hash: string;
         email_verified: number;
+        account_status: string;
         failed_login_attempts: number;
         locked_until: string | null;
       }>(
-        `SELECT id, username, email, password_hash, email_verified, failed_login_attempts, locked_until
+        `SELECT id, username, email, password_hash, email_verified, account_status, failed_login_attempts, locked_until
          FROM users
          WHERE email_normalized = $1 OR username_normalized = $1`,
         [rawIdentifier]
@@ -644,6 +711,16 @@ export function createAuthRouter(
             code: 'EMAIL_NOT_VERIFIED',
             message:
               'Tài khoản chưa được xác thực email. Vui lòng kiểm tra hộp thư hoặc yêu cầu gửi lại email xác thực.',
+          },
+        });
+        return;
+      }
+
+      if (user.account_status === 'SUSPENDED') {
+        res.status(403).json({
+          error: {
+            code: 'ACCOUNT_SUSPENDED',
+            message: 'Tài khoản của bạn đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên.',
           },
         });
         return;

@@ -38,6 +38,14 @@ export function sha256Hex(value: string): string {
   return crypto.createHash('sha256').update(value, 'utf8').digest('hex');
 }
 
+/**
+ * Keyed hash for low-entropy secrets such as 6-digit OTPs. A bare SHA-256 over a
+ * 10^6-keyspace is offline-brute-forceable, so we mix in a server-side secret.
+ */
+export function hmacHex(value: string, secret: string): string {
+  return crypto.createHmac('sha256', secret).update(value, 'utf8').digest('hex');
+}
+
 export function safeEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a, 'utf8');
   const bufB = Buffer.from(b, 'utf8');

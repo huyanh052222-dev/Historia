@@ -157,8 +157,16 @@ export const authApi = {
       requiresEmailVerification: boolean;
       verificationMethod?: 'email-code' | 'email-link';
       codeExpiresMinutes?: number;
+      resendCooldownSeconds?: number;
+      email?: string;
       debugVerificationCode?: string;
-      user: { id: string; username: string; email: string; emailVerified: boolean };
+      user: {
+        id: string;
+        username: string;
+        email: string;
+        emailVerified: boolean;
+        accountStatus?: 'PENDING_VERIFICATION' | 'ACTIVE' | 'SUSPENDED';
+      };
     }>('/api/auth/register', { method: 'POST', body: payload, requireCsrf: false }),
 
   verifyEmailCode: (payload: { email: string; code: string }) =>
@@ -176,14 +184,17 @@ export const authApi = {
     }),
 
   resendVerification: (email: string) =>
-    apiRequest<{ message: string; debugVerificationCode?: string }>(
-      '/api/auth/resend-verification',
-      {
-        method: 'POST',
-        body: { email },
-        requireCsrf: false,
-      }
-    ),
+    apiRequest<{
+      message: string;
+      cooldownSecondsRemaining?: number;
+      codeExpiresMinutes?: number;
+      resendCooldownSeconds?: number;
+      debugVerificationCode?: string;
+    }>('/api/auth/resend-verification', {
+      method: 'POST',
+      body: { email },
+      requireCsrf: false,
+    }),
 
   login: async (payload: { identifier: string; password: string }) => {
     const result = await apiRequest<{ user: AuthUser; csrfToken: string }>('/api/auth/login', {

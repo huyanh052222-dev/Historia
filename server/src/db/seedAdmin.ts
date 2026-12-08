@@ -35,7 +35,7 @@ export async function ensureAdminUser(
     const nowIso = new Date().toISOString();
     if (existing.role !== 'admin' || Number(existing.email_verified) !== 1) {
       await db.execute(
-        `UPDATE users SET role = 'admin', email_verified = 1, updated_at = $1 WHERE id = $2`,
+        `UPDATE users SET role = 'admin', email_verified = 1, account_status = 'ACTIVE', updated_at = $1 WHERE id = $2`,
         [nowIso, existing.id]
       );
     }
@@ -50,8 +50,8 @@ export async function ensureAdminUser(
     await tx.execute(
       `INSERT INTO users (
          id, username, username_normalized, email, email_normalized,
-         password_hash, email_verified, role, created_at, updated_at
-       ) VALUES ($1, $2, $3, $4, $5, $6, 1, 'admin', $7, $8)`,
+         password_hash, email_verified, account_status, role, created_at, updated_at
+       ) VALUES ($1, $2, $3, $4, $5, $6, 1, 'ACTIVE', 'admin', $7, $8)`,
       [
         id,
         ADMIN_DEFAULTS.username,

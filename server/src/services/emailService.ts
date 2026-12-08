@@ -139,7 +139,8 @@ export function createEmailService(db: DbClient, config: AppConfig): EmailServic
           '',
           `    ${code}`,
           '',
-          `Mã có hiệu lực trong ${codeMinutes} phút. Vui lòng nhập mã này trên website để hoàn tất đăng ký.`
+          `Mã có hiệu lực trong ${codeMinutes} phút. Vui lòng nhập mã này trên website để hoàn tất đăng ký.`,
+          'Vì lý do bảo mật, KHÔNG chia sẻ mã này với bất kỳ ai — kể cả người tự xưng là hỗ trợ.'
         );
       }
       textLines.push(
@@ -159,6 +160,7 @@ export function createEmailService(db: DbClient, config: AppConfig): EmailServic
             <span style="display: inline-block; letter-spacing: 8px; font-size: 32px; font-weight: bold; color: #6e1f27; background: #ffffff; border: 1px solid #dfd3be; border-radius: 8px; padding: 12px 20px;">${escapeHtml(code)}</span>
           </p>
           <p style="font-size: 13px; color: #665848; margin-top: 0;">Nhập mã này trên website để hoàn tất đăng ký. Mã có hiệu lực trong ${codeMinutes} phút.</p>
+          <p style="font-size: 13px; color: #872b22; margin: 6px 0 0;">⚠ Vì lý do bảo mật, <strong>KHÔNG chia sẻ mã này với bất kỳ ai</strong> — kể cả người tự xưng là hỗ trợ.</p>
           <p style="margin: 18px 0 6px; font-size: 13px; color: #665848;">Hoặc xác thực nhanh bằng liên kết:</p>
         `
         : '';

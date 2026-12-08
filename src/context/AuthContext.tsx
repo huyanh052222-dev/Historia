@@ -19,8 +19,16 @@ interface AuthContextValue {
     requiresEmailVerification: boolean;
     verificationMethod?: 'email-code' | 'email-link';
     codeExpiresMinutes?: number;
+    resendCooldownSeconds?: number;
+    email?: string;
     debugVerificationCode?: string;
-    user: { id: string; username: string; email: string; emailVerified: boolean };
+    user: {
+      id: string;
+      username: string;
+      email: string;
+      emailVerified: boolean;
+      accountStatus?: 'PENDING_VERIFICATION' | 'ACTIVE' | 'SUSPENDED';
+    };
   }>;
   logout: () => Promise<void>;
   logoutAll: () => Promise<void>;

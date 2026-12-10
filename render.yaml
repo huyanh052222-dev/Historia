@@ -1,0 +1,51 @@
+# Render Blueprint — full-stack deploy for the Vietnam History Library.
+# Deploy: Render Dashboard → New → Blueprint → connect this repo.
+# Render builds the root Dockerfile and provisions the Postgres below.
+#
+# NOTE: a persistent `disk` (for avatar uploads) requires a PAID instance type
+# (starter+). The `free` web plan spins down and has no disk, so uploads would be
+# lost — switch `plan` to `starter` before relying on avatars.
+
+services:
+  - type: web
+    name: vhl-web
+    runtime: docker          # builds ./Dockerfile
+    plan: starter            # free = no disk + sleeps; use starter for real use
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render injects PORT; the Express app reads it (config.port = process.env.PORT).
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vhl-postgres
+          property: connectionString
+      # Secrets marked `sync: false` are entered once in the Render dashboard.
+      - key: OTP_HASH_SECRET       # REQUIRED in prod (>=16 chars) — server won't boot without it
+        sync: false
+      - key: PUBLIC_APP_BASE_URL   # your real https URL, e.g. https://vhl-web.onrender.com
+        sync: false
+      - key: PUBLIC_CORS_ORIGIN    # same origin as above (comma-separated if several)
+        sync: false
+      - key: SMTP_HOST             # real SMTP (Gmail app password / Resend / Brevo) so OTP emails send
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+    disk:
+      name: vhl-uploads
+      mountPath: /app/server/uploads
+      sizeGB: 1
+
+databases:
+  - name: vhl-postgres
+    plan: starter
+    databaseName: vietnam_history_library
+    user: vhl_user
+    region: singapore

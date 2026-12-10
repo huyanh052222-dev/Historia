@@ -1,0 +1,46 @@
+# flyctl config — full-stack deploy for the Vietnam History Library.
+# Deploy from your LOCAL folder (no need to push to GitHub):
+#   fly launch                      # first time: creates app + this file (keep the edits below)
+#   fly postgres create --region sin && fly postgres attach <pg-app>   # -> sets DATABASE_URL secret
+#   fly volumes create vhl_uploads --size 1 --region sin
+#   fly secrets set OTP_HASH_SECRET=... PUBLIC_APP_BASE_URL=https://<app>.fly.dev \
+#     PUBLIC_CORS_ORIGIN=https://<app>.fly.dev SMTP_HOST=... SMTP_PORT=... SMTP_USER=... SMTP_PASS=... SMTP_FROM=...
+#   fly deploy
+#
+# The Express app reads PORT and listens on it; internal_port below must match.
+
+app = "vhl-app"              # change to a globally-unique fly app name
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "4000"
+  STATIC_DIR = "/app/dist"
+  UPLOADS_DIR = "/app/server/uploads"
+
+[http_service]
+  internal_port = 4000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "connections"
+    hard_limit = 200
+    soft_limit = 150
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/health"
+
+# Persistent volume so uploaded avatars survive restarts/redeploys.
+[[mounts]]
+  source = "vhl_uploads"
+  destination = "/app/server/uploads"

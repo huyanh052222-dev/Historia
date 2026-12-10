@@ -49,6 +49,7 @@ export interface AppConfig {
   maxFailedLoginAttempts: number;
   lockoutMinutes: number;
   uploadsDir: string;
+  staticDir: string;
   smtp: {
     host: string;
     port: number;
@@ -122,6 +123,11 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
       (process.env.UPLOADS_DIR
         ? path.resolve(process.env.UPLOADS_DIR)
         : path.join(SERVER_ROOT, 'uploads')),
+    staticDir:
+      overrides.staticDir ??
+      (process.env.STATIC_DIR
+        ? path.resolve(process.env.STATIC_DIR)
+        : path.join(PROJECT_ROOT, 'dist')),
     smtp: overrides.smtp ?? {
       host: process.env.SMTP_HOST ?? '',
       port: Number(process.env.SMTP_PORT ?? 587),

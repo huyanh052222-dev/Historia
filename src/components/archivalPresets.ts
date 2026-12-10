@@ -9,10 +9,28 @@ export interface HistoricalBackgroundPreset {
 
 export const HISTORICAL_BACKGROUNDS: HistoricalBackgroundPreset[] = [
   {
-    id: 'antique-paper',
-    name: 'Giấy cổ (Giấy dó)',
-    subtitle: 'Bề mặt giấy dó thủ công cùng khung kẻ thư tịch truyền thống',
-    eraNote: 'Truyền thống chép sử Việt Nam',
+    id: 'dong-ho-painting',
+    name: 'Tranh dân gian Đông Hồ',
+    subtitle: 'Bản in gỗ "Đám cưới chuột" trên giấy dó — phê phán xã hội hóm hỉnh',
+    eraNote: 'Tranh dân gian Đông Hồ (Bắc Ninh)',
+  },
+  {
+    id: 'hang-trong-painting',
+    name: 'Tranh dân gian Hàng Trống',
+    subtitle: 'Ngũ Hổ (Ngũ Đức Ông) vẽ tay nét mực trầm, sắc đỏ vàng cổ',
+    eraNote: 'Tranh dân gian Hàng Trống (Hà Nội)',
+  },
+  {
+    id: 'lang-sinh-painting',
+    name: 'Tranh dân gian làng Sình',
+    subtitle: 'Tranh thờ in ván khắc giấy đỏ làng Sình — Huế',
+    eraNote: 'Tranh dân gian làng Sình (Huế)',
+  },
+  {
+    id: 'dong-ho-chicken',
+    name: 'Đông Hồ — Gà Đại Cát',
+    subtitle: 'Mẹ con nhà gà trên nền dó vàng — ước mong đại cát, đủ đầy',
+    eraNote: 'Tranh dân gian Đông Hồ (Bắc Ninh)',
   },
   {
     id: 'ancient-vietnam-map',

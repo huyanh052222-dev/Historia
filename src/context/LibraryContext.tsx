@@ -26,7 +26,7 @@ const DEFAULT_USER_STATE: LibraryUserState = {
   theme: 'light',
   themeColor: 'ivory',
   themeMode: 'light',
-  backgroundId: 'antique-paper',
+  backgroundId: 'dong-ho-painting',
   fontSize: 'medium',
   serifBody: true,
   bookmarks: [],
@@ -77,7 +77,7 @@ function loadInitialGuestState(): LibraryUserState {
       theme: themeMode === 'dark' ? 'dark' : 'light',
       themeColor,
       themeMode,
-      backgroundId: typeof parsed.backgroundId === 'string' ? parsed.backgroundId : 'antique-paper',
+      backgroundId: typeof parsed.backgroundId === 'string' ? parsed.backgroundId : 'dong-ho-painting',
       fontSize,
       serifBody: typeof parsed.serifBody === 'boolean' ? parsed.serifBody : true,
       bookmarks: Array.isArray(parsed.bookmarks)
@@ -308,7 +308,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const themeColor: ThemeColor = state.themeColor ?? 'ivory';
   const themeMode: ThemeMode = state.themeMode ?? (state.theme === 'dark' ? 'dark' : 'light');
-  const backgroundId: string = state.backgroundId ?? 'antique-paper';
+  const backgroundId: string = state.backgroundId ?? 'dong-ho-painting';
 
   // Sync DOM theme attributes & meta tag
   useEffect(() => {
@@ -411,7 +411,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
         themeColor: sanitizeThemeColor(p.themeColor),
         themeMode: sanitizeThemeMode(p.themeMode),
         theme: p.themeMode === 'dark' ? 'dark' : 'light',
-        backgroundId: p.backgroundId || 'antique-paper',
+        backgroundId: p.backgroundId || 'dong-ho-painting',
         fontSize: p.fontSize || 'medium',
         serifBody: p.proseFont !== 'sans',
       }));
@@ -434,7 +434,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
       themeColor: sanitizeThemeColor(p.themeColor),
       themeMode: sanitizeThemeMode(p.themeMode),
       theme: p.themeMode === 'dark' ? 'dark' : 'light',
-      backgroundId: p.backgroundId || 'antique-paper',
+      backgroundId: p.backgroundId || 'dong-ho-painting',
       fontSize: p.fontSize || 'medium',
       serifBody: p.proseFont !== 'sans',
     }));

@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS user_profiles (
   avatar_type TEXT NOT NULL DEFAULT 'preset' CHECK (avatar_type IN ('preset', 'upload')),
   avatar_preset_id TEXT NOT NULL DEFAULT 'lotus-seal',
   avatar_url TEXT,
-  background_id TEXT NOT NULL DEFAULT 'antique-paper',
+  background_id TEXT NOT NULL DEFAULT 'dong-ho-painting',
   theme_color TEXT NOT NULL DEFAULT 'ivory' CHECK (theme_color IN ('ivory', 'heritage', 'burgundy')),
   theme_mode TEXT NOT NULL DEFAULT 'light' CHECK (theme_mode IN ('light', 'dark')),
   font_size TEXT NOT NULL DEFAULT 'medium' CHECK (font_size IN ('small', 'medium', 'large')),

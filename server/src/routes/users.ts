@@ -23,7 +23,10 @@ export const ALLOWED_AVATAR_PRESETS = [
 ] as const;
 
 export const ALLOWED_BACKGROUNDS = [
-  'antique-paper',
+  'dong-ho-painting',
+  'hang-trong-painting',
+  'lang-sinh-painting',
+  'dong-ho-chicken',
   'ancient-vietnam-map',
   'dong-son-drum',
   'ly-tran-pattern',

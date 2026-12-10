@@ -79,7 +79,7 @@ export async function loadSerializedUser(
       avatarType: row.avatar_type ?? 'preset',
       avatarPresetId: row.avatar_preset_id ?? 'lotus-seal',
       avatarUrl: row.avatar_url ?? null,
-      backgroundId: row.background_id ?? 'antique-paper',
+      backgroundId: row.background_id ?? 'dong-ho-painting',
       themeColor: row.theme_color ?? 'ivory',
       themeMode: row.theme_mode ?? 'light',
       fontSize: row.font_size ?? 'medium',

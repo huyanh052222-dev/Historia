@@ -220,7 +220,7 @@ export function createAuthRouter(
             user_id, display_name, bio, research_focus, avatar_type, avatar_preset_id,
             avatar_url, background_id, theme_color, theme_mode, font_size, prose_font,
             created_at, updated_at
-          ) VALUES ($1, $2, '', '', 'preset', 'lotus-seal', NULL, 'antique-paper', 'ivory', 'light', 'medium', 'serif', $3, $4)`,
+          ) VALUES ($1, $2, '', '', 'preset', 'lotus-seal', NULL, 'dong-ho-painting', 'ivory', 'light', 'medium', 'serif', $3, $4)`,
           [userId, displayName, nowIso, nowIso]
         );
 

@@ -17,6 +17,41 @@ services:
       timeout: 5s
       retries: 10
 
+  web:
+    build: .
+    container_name: vhl-web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://vhl_user:vhl_dev_password_change_me@postgres:5432/vietnam_history_library
+      # Public origin users reach the site at. Used for email links and CORS.
+      # NOTE: intentionally NOT named APP_BASE_URL/CORS_ORIGIN so the local dev
+      # root .env (which points at the Vite ports) is not inherited into the container.
+      APP_BASE_URL: ${PUBLIC_APP_BASE_URL:-http://localhost:8080}
+      CORS_ORIGIN: ${PUBLIC_CORS_ORIGIN:-http://localhost:8080,http://127.0.0.1:8080}
+      # Required in production (>=16 chars). Generate:
+      #   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+      OTP_HASH_SECRET: ${OTP_HASH_SECRET:?OTP_HASH_SECRET (>=16 chars) is required}
+      UPLOADS_DIR: /app/server/uploads
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-14}
+      # Leave SMTP_HOST empty to disable real email (codes land in the DB outbox only).
+      # For local testing run with the "mail" profile and SMTP_HOST=mailpit.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-Thư viện Lịch sử Việt Nam <no-reply@vietnam-history-library.local>}
+    ports:
+      - "${WEB_PORT:-8080}:4000"
+    volumes:
+      # Persist uploaded avatars across restarts/redeploys.
+      - vhl_uploads:/app/server/uploads
+
   mailpit:
     image: axllent/mailpit:latest
     container_name: vhl-mailpit
@@ -28,3 +63,4 @@ services:
 
 volumes:
   vhl_pgdata:
+  vhl_uploads:

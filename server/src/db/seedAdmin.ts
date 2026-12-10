@@ -69,7 +69,7 @@ export async function ensureAdminUser(
          avatar_url, background_id, theme_color, theme_mode, font_size, prose_font,
          created_at, updated_at
        ) VALUES ($1, $2, '', 'Quản trị nội dung thư viện', 'preset', 'lac-bird', NULL,
-         'antique-paper', 'burgundy', 'light', 'medium', 'serif', $3, $4)`,
+         'dong-ho-painting', 'burgundy', 'light', 'medium', 'serif', $3, $4)`,
       [id, ADMIN_DEFAULTS.displayName, nowIso, nowIso]
     );
   });

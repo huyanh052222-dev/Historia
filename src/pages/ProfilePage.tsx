@@ -80,7 +80,7 @@ export const ProfilePage: React.FC = () => {
         style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-strong)' }}
       >
         <div className="relative h-40 border-b sm:h-48" style={{ borderColor: 'var(--border)' }}>
-          <HistoricalBannerArtwork backgroundId={activeBgId} className="h-full w-full" />
+          <HistoricalBannerArtwork backgroundId={activeBgId} className="h-full w-full" showAttribution />
           <div
             className="absolute bottom-3 right-4 border px-2.5 py-1 text-[11px]"
             style={{

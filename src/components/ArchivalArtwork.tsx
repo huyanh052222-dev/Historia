@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BookOpen,
   Compass,
@@ -10,23 +10,20 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { getAvatarPreset } from './archivalPresets';
+import { getBackgroundImage } from '../data/historicalBackgrounds';
 
 interface HistoricalBannerArtworkProps {
   backgroundId?: string | null;
   className?: string;
+  showAttribution?: boolean;
 }
 
-export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = ({
-  backgroundId,
-  className = '',
-}) => {
-  const id = backgroundId || 'antique-paper';
-
+function ProceduralBackdrop({ id }: { id: string }): React.ReactElement {
   switch (id) {
     case 'ancient-vietnam-map':
       return (
         <div
-          className={`relative overflow-hidden ${className}`}
+          className="absolute inset-0 h-full w-full overflow-hidden"
           style={{
             background:
               'linear-gradient(135deg, color-mix(in srgb, var(--surface) 88%, var(--primary) 12%), color-mix(in srgb, var(--bg) 78%, var(--accent) 22%))',
@@ -67,7 +64,7 @@ export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = (
     case 'dong-son-drum':
       return (
         <div
-          className={`relative overflow-hidden ${className}`}
+          className="absolute inset-0 h-full w-full overflow-hidden"
           style={{
             background:
               'linear-gradient(135deg, color-mix(in srgb, var(--surface) 84%, var(--accent) 16%), color-mix(in srgb, var(--bg) 82%, var(--primary) 18%))',
@@ -112,7 +109,7 @@ export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = (
     case 'ly-tran-pattern':
       return (
         <div
-          className={`relative overflow-hidden ${className}`}
+          className="absolute inset-0 h-full w-full overflow-hidden"
           style={{
             background:
               'linear-gradient(125deg, color-mix(in srgb, var(--surface) 86%, var(--primary) 14%), color-mix(in srgb, var(--bg) 88%, var(--secondary) 12%))',
@@ -157,7 +154,7 @@ export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = (
     case 'nguyen-royal-motif':
       return (
         <div
-          className={`relative overflow-hidden ${className}`}
+          className="absolute inset-0 h-full w-full overflow-hidden"
           style={{
             background:
               'linear-gradient(130deg, color-mix(in srgb, var(--surface) 84%, var(--accent) 16%), color-mix(in srgb, var(--bg) 80%, var(--primary) 20%))',
@@ -191,7 +188,7 @@ export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = (
     case 'historical-geography':
       return (
         <div
-          className={`relative overflow-hidden ${className}`}
+          className="absolute inset-0 h-full w-full overflow-hidden"
           style={{
             background:
               'linear-gradient(135deg, color-mix(in srgb, var(--surface) 88%, var(--primary) 12%), color-mix(in srgb, var(--bg) 82%, var(--secondary) 18%))',
@@ -221,7 +218,7 @@ export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = (
     case 'heritage-monuments':
       return (
         <div
-          className={`relative overflow-hidden ${className}`}
+          className="absolute inset-0 h-full w-full overflow-hidden"
           style={{
             background:
               'linear-gradient(180deg, color-mix(in srgb, var(--surface) 82%, var(--primary) 18%), color-mix(in srgb, var(--bg) 88%, var(--accent) 12%))',
@@ -250,11 +247,45 @@ export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = (
         </div>
       );
 
-    case 'antique-paper':
+    case 'dong-ho-painting':
+    case 'hang-trong-painting':
+    case 'lang-sinh-painting':
+    case 'dong-ho-chicken':
+      return (
+        <div
+          className="absolute inset-0 h-full w-full overflow-hidden"
+          style={{
+            background:
+              'linear-gradient(135deg, color-mix(in srgb, var(--surface) 82%, #C9A24B 18%), color-mix(in srgb, var(--bg) 80%, var(--accent) 20%))',
+          }}
+        >
+          <svg
+            viewBox="0 0 960 240"
+            preserveAspectRatio="xMidYMid slice"
+            className="h-full w-full opacity-35"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="24" y="20" width="912" height="200" stroke="var(--primary)" strokeWidth="1.2" />
+            <rect x="32" y="28" width="896" height="184" stroke="var(--primary)" strokeWidth="0.7" strokeDasharray="4 5" />
+            {/* Stylised nod to Đông Hồ woodblock conventions: black-line fowl + red seal block */}
+            <g transform="translate(150, 120)" stroke="var(--primary)" strokeWidth="1.6" fill="none">
+              <ellipse cx="0" cy="0" rx="40" ry="26" />
+              <path d="M36 -14 q26 -14 40 6 q-6 22 -34 18" />
+              <path d="M-40 -4 q-24 -18 -40 -2 q10 16 34 12" />
+              <path d="M-6 26 l-4 22 M14 24 l4 22" />
+              <circle cx="52" cy="-6" r="2.5" fill="var(--primary)" />
+            </g>
+            <rect x="820" y="150" width="52" height="52" fill="var(--accent)" opacity="0.5" />
+            <path d="M832 168 H860 M832 184 H860 M846 158 V194" stroke="var(--surface)" strokeWidth="2.4" />
+          </svg>
+        </div>
+      );
+
     default:
       return (
         <div
-          className={`relative overflow-hidden ${className}`}
+          className="absolute inset-0 h-full w-full overflow-hidden"
           style={{
             background:
               'linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--bg) 82%, var(--primary) 18%))',
@@ -287,6 +318,65 @@ export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = (
         </div>
       );
   }
+}
+
+// Real Wikimedia Commons photograph layered over the theme surface, with a scrim
+// so foreground text stays legible; falls back to the procedural motif backdrop if
+// the remote image cannot be fetched. Attribution is shown for CC BY / BY-SA assets.
+export const HistoricalBannerArtwork: React.FC<HistoricalBannerArtworkProps> = ({
+  backgroundId,
+  className = '',
+  showAttribution = false,
+}) => {
+  const id = backgroundId || 'dong-ho-painting';
+  const media = getBackgroundImage(id);
+  const [failed, setFailed] = useState(false);
+  const useImage = media && !failed && /^(https?:)?\/\//.test(media.src);
+
+  return (
+    <div
+      className={`relative overflow-hidden ${className}`}
+      style={{
+        background:
+          'linear-gradient(135deg, color-mix(in srgb, var(--surface) 88%, var(--primary) 12%), color-mix(in srgb, var(--bg) 80%, var(--accent) 20%))',
+      }}
+    >
+      {useImage ? (
+        <>
+          <img
+            src={media.src}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ opacity: 0.95 }}
+            onError={() => setFailed(true)}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(135deg, color-mix(in srgb, var(--surface) 22%, transparent), color-mix(in srgb, var(--bg) 8%, transparent))',
+            }}
+          />
+        </>
+      ) : (
+        <ProceduralBackdrop id={id} />
+      )}
+      {showAttribution && media && (
+        <a
+          href={media.page}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="font-catalog absolute right-1.5 top-1 max-w-[70%] truncate rounded bg-black/35 px-1.5 py-0.5 text-[9px] leading-tight text-white/85 backdrop-blur-sm hover:text-white"
+          title={`${media.caption} — ${media.license} — ${media.author} (Wikimedia Commons)`}
+        >
+          {media.license} · Wikimedia Commons
+        </a>
+      )}
+    </div>
+  );
 };
 
 interface ResearcherAvatarProps {

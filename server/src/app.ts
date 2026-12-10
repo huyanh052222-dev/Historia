@@ -52,6 +52,16 @@ export async function createApp(overrides: Partial<AppConfig> = {}): Promise<App
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'same-site' },
+      // Heritage imagery/videos are loaded from Wikimedia Commons subdomains in
+      // production. Helmet's default CSP (img-src 'self' data:) would block them;
+      // local dev (Vite) applies no CSP, so this only matters once Express serves the SPA.
+      contentSecurityPolicy: {
+        useDefaults: true,
+        directives: {
+          'img-src': ["'self'", 'data:', 'https://upload.wikimedia.org', 'https://thumb.wikimedia.org'],
+          'media-src': ["'self'", 'https://upload.wikimedia.org', 'https://thumb.wikimedia.org'],
+        },
+      },
     })
   );
 
@@ -139,6 +149,19 @@ export async function createApp(overrides: Partial<AppConfig> = {}): Promise<App
       },
     });
   });
+
+  // Single-container production deploy: serve the built Vite SPA and fall back to
+  // index.html for client-side routes. Guarded by isProd so local `npm run dev`
+  // (Vite dev server proxying /api) is completely unaffected.
+  if (config.isProd && fs.existsSync(config.staticDir)) {
+    app.use(express.static(config.staticDir, { index: 'index.html' }));
+    app.get('*', (req: Request, res: Response, next: NextFunction) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+        return next();
+      }
+      res.sendFile(path.join(config.staticDir, 'index.html'));
+    });
+  }
 
   // Centralized error handler — zero stack traces or internal SQL errors leaked
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

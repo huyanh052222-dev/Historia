@@ -62,7 +62,10 @@ export type DiscoveredEntityType =
   | 'dynasty';
 
 export type BackgroundPresetId =
-  | 'antique-paper'
+  | 'dong-ho-painting'
+  | 'hang-trong-painting'
+  | 'lang-sinh-painting'
+  | 'dong-ho-chicken'
   | 'ancient-vietnam-map'
   | 'dong-son-drum'
   | 'ly-tran-pattern'

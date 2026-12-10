@@ -1,0 +1,35 @@
+# Keep the Docker build context small and reproducible.
+# NOTE: server/src/data/corpus-seed.json is intentionally NOT ignored — the runtime reads it from disk.
+
+# Dependencies & build output (rebuilt inside the image)
+node_modules
+**/node_modules
+dist
+**/dist
+.vite
+coverage
+
+# Local runtime state (never bake into the image)
+server/data
+server/uploads
+*.log
+npm-debug.log*
+
+# Secrets & local env — supply via environment, never copy in
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# VCS / docs / editor cruft
+.git
+.gitignore
+.vscode
+.idea
+docs
+
+# Docker definitions themselves
+Dockerfile
+.dockerignore
+docker-compose.yml

@@ -4,6 +4,7 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  ExternalLink,
   Image,
   KeyRound,
   LogOut,
@@ -28,6 +29,7 @@ import {
   HISTORICAL_BACKGROUNDS,
   PRESET_AVATARS,
 } from '../components/archivalPresets';
+import { getBackgroundImage } from '../data/historicalBackgrounds';
 import type {
   AvatarPresetId,
   FontSizePreset,
@@ -97,6 +99,7 @@ export const SettingsPage: React.FC = () => {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [avatarBusy, setAvatarBusy] = useState(false);
   const [avatarFeedback, setAvatarFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [avatarDragOver, setAvatarDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Background preview & save state
@@ -121,7 +124,7 @@ export const SettingsPage: React.FC = () => {
       setUsername(user.username ?? '');
       setResearchFocus(user.profile.researchFocus ?? '');
       setBio(user.profile.bio ?? '');
-      setSelectedBg(user.profile.backgroundId || 'antique-paper');
+      setSelectedBg(user.profile.backgroundId || 'dong-ho-painting');
     }
   }, [user]);
 
@@ -184,20 +187,84 @@ export const SettingsPage: React.FC = () => {
     }
   };
 
-  const handleAvatarFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !isAuthenticated) return;
+  const ACCEPTED_AVATAR_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+  const MAX_AVATAR_INPUT_BYTES = 24 * 1024 * 1024; // original photo; re-encoded square is well under the 2MB server cap
 
-    const previewUrl = URL.createObjectURL(file);
-    setAvatarPreview(previewUrl);
+  const encodeSquareAvatar = async (file: File, size = 512): Promise<Blob> => {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('canvas-unavailable');
+    const drawSquare = (
+      drawable: CanvasImageSource,
+      w: number,
+      h: number,
+    ) => {
+      const side = Math.min(w, h);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(drawable, (w - side) / 2, (h - side) / 2, side, side, 0, 0, size, size);
+    };
+    if (typeof createImageBitmap === 'function') {
+      const bitmap = await createImageBitmap(file);
+      try {
+        drawSquare(bitmap, bitmap.width, bitmap.height);
+      } finally {
+        bitmap.close?.();
+      }
+    } else {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const el = new window.Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error('decode-failed'));
+          el.src = url;
+        });
+        drawSquare(img, img.naturalWidth, img.naturalHeight);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('encode-failed'))), 'image/jpeg', 0.9);
+    });
+  };
+
+  const processAndUploadAvatar = async (file: File) => {
+    if (!isAuthenticated) return;
+    if (!ACCEPTED_AVATAR_TYPES.includes(file.type)) {
+      setAvatarFeedback({ ok: false, msg: 'Chỉ chấp nhận ảnh PNG, JPEG hoặc WebP.' });
+      return;
+    }
+    if (file.size > MAX_AVATAR_INPUT_BYTES) {
+      setAvatarFeedback({ ok: false, msg: 'Ảnh quá lớn (tối đa 24MB). Vui lòng chọn ảnh nhỏ hơn.' });
+      return;
+    }
+    const objectUrl = URL.createObjectURL(file);
+    if (avatarPreview) URL.revokeObjectURL(avatarPreview);
+    setAvatarPreview(objectUrl);
     setAvatarBusy(true);
     setAvatarFeedback(null);
-
     try {
-      await uploadAvatarFile(file);
+      let payload: Blob;
+      try {
+        payload = await encodeSquareAvatar(file);
+      } catch {
+        payload = file; // fall back to original bytes if client-side resize is unsupported
+      }
+      const toSend = new File([payload], 'avatar.jpg', {
+        type: payload.type || 'image/jpeg',
+        lastModified: Date.now(),
+      });
+      await uploadAvatarFile(toSend);
+      URL.revokeObjectURL(objectUrl);
+      setAvatarPreview(null);
       setAvatarFeedback({
         ok: true,
-        msg: 'Tải lên và xác thực ảnh đại diện thành công (PNG/JPEG/WebP).',
+        msg: payload === file
+          ? 'Đã tải ảnh đại diện lên (PNG/JPEG/WebP, tối đa 2MB).'
+          : 'Đã cắt vuông, tối ưu và tải ảnh đại diện lên thành công.',
       });
     } catch (err) {
       setAvatarPreview(null);
@@ -206,12 +273,32 @@ export const SettingsPage: React.FC = () => {
         msg:
           err instanceof ApiError
             ? err.message
-            : 'Tệp ảnh không hợp lệ (chỉ chấp nhận PNG, JPEG hoặc WebP tối đa 2MB).',
+            : 'Không thể tải ảnh lên (chỉ chấp nhận PNG, JPEG hoặc WebP tối đa 2MB).',
       });
     } finally {
       setAvatarBusy(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
     }
+  };
+
+  const handleAvatarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) void processAndUploadAvatar(file);
+  };
+
+  const handleAvatarDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setAvatarDragOver(false);
+    if (!isAuthenticated || avatarBusy) return;
+    const file = Array.from(e.dataTransfer.files || [])[0];
+    if (file) void processAndUploadAvatar(file);
+  };
+
+  const handleRemoveAvatar = async () => {
+    if (!isAuthenticated || avatarBusy) return;
+    const presetId = (user?.profile.avatarPresetId ?? 'lotus-seal') as AvatarPresetId;
+    await handleSelectPresetAvatar(presetId);
+    setAvatarFeedback({ ok: true, msg: 'Đã gỡ ảnh tự tải và chuyển về biểu tượng lưu trữ.' });
   };
 
   const handleSaveBackground = () => {
@@ -469,7 +556,7 @@ export const SettingsPage: React.FC = () => {
                 className="font-display m-0 text-xl font-medium"
                 style={{ color: 'var(--text)' }}
               >
-                Nền Lịch sử Hồ sơ (7 Họa bản chọn lọc)
+                Nền Lịch sử Hồ sơ (10 Họa bản chọn lọc)
               </h2>
             </div>
             <button
@@ -484,13 +571,28 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           {/* Live Preview */}
-          <div className="mb-4 overflow-hidden border" style={{ borderColor: 'var(--border)' }}>
-            <HistoricalBannerArtwork backgroundId={selectedBg} className="h-32 w-full sm:h-36" />
+          <div className="mb-1 overflow-hidden border" style={{ borderColor: 'var(--border)' }}>
+            <HistoricalBannerArtwork backgroundId={selectedBg} className="h-32 w-full sm:h-36" showAttribution />
           </div>
+          {(() => {
+            const m = getBackgroundImage(selectedBg);
+            return m ? (
+              <p className="mb-4 mt-0 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]" style={{ color: 'var(--muted)' }}>
+                <span className="font-catalog border px-1.5 py-0.5" style={{ borderColor: 'var(--border)', color: 'var(--text)' }}>{m.license}</span>
+                <span>Ảnh thật · Wikimedia Commons{m.author && m.author !== '—' ? ` · ${m.author}` : ''}</span>
+                <a href={m.page} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 underline" style={{ color: 'var(--accent)' }}>
+                  Nguồn <ExternalLink className="h-3 w-3" />
+                </a>
+              </p>
+            ) : (
+              <p className="mb-4 mt-0 text-[11px]" style={{ color: 'var(--muted)' }}>Họa bản vẽ phỏng theo motif di sản thật.</p>
+            );
+          })()}
 
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {HISTORICAL_BACKGROUNDS.map((bg) => {
               const active = selectedBg === bg.id;
+              const m = getBackgroundImage(bg.id);
               return (
                 <button
                   key={bg.id}
@@ -500,20 +602,32 @@ export const SettingsPage: React.FC = () => {
                     setBgFeedback(null);
                   }}
                   aria-pressed={active}
-                  className="cursor-pointer border p-3 text-left transition-colors"
+                  className="cursor-pointer overflow-hidden border p-0 text-left transition-colors"
                   style={{
                     borderColor: active ? 'var(--accent)' : 'var(--border)',
                     backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg)',
                   }}
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="relative h-16 w-full overflow-hidden" style={{ backgroundColor: 'var(--surface)' }}>
+                    <HistoricalBannerArtwork backgroundId={bg.id} className="h-full w-full" />
+                    {m && (
+                      <span className="font-catalog absolute left-1 top-1 rounded bg-black/45 px-1 py-0.5 text-[8px] text-white/90 backdrop-blur-sm">
+                        {m.license}
+                      </span>
+                    )}
+                    {active && (
+                      <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--accent)' }}>
+                        <Check className="h-3 w-3 text-white" />
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-3">
                     <span className="text-xs font-semibold" style={{ color: 'var(--text)' }}>
                       {bg.name}
                     </span>
-                    {active && <Check className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />}
-                  </div>
-                  <div className="mt-1 text-[11px] leading-relaxed" style={{ color: 'var(--muted)' }}>
-                    {bg.subtitle}
+                    <div className="mt-1 text-[11px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+                      {bg.subtitle}
+                    </div>
                   </div>
                 </button>
               );
@@ -576,7 +690,19 @@ export const SettingsPage: React.FC = () => {
                 </h2>
               </div>
 
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (isAuthenticated && !avatarBusy) setAvatarDragOver(true);
+                }}
+                onDragLeave={() => setAvatarDragOver(false)}
+                onDrop={handleAvatarDrop}
+                className="flex flex-col gap-6 rounded-sm border border-dashed p-4 transition-colors sm:flex-row sm:items-center"
+                style={{
+                  borderColor: avatarDragOver ? 'var(--accent)' : 'var(--border)',
+                  backgroundColor: avatarDragOver ? 'var(--accent-soft)' : 'transparent',
+                }}
+              >
                 <ResearcherAvatar
                   avatarUrl={avatarPreview || user?.profile.avatarUrl}
                   presetAvatarId={user?.profile.avatarPresetId}
@@ -586,7 +712,7 @@ export const SettingsPage: React.FC = () => {
 
                 <div className="space-y-2.5">
                   <p className="m-0 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                    Tải lên ảnh chân dung/biểu tượng riêng (hỗ trợ PNG, JPEG, WebP tối đa 2MB — kiểm tra chữ ký nhị phân phía máy chủ) hoặc chọn một ấn triện lưu trữ bên dưới.
+                    Kéo-thả hoặc chọn ảnh chân dung (PNG/JPEG/WebP, tối đa 24MB). Ảnh được tự động cắt vuông, thu về 512×512 và loại bỏ dữ liệu ẩn (EXIF) trước khi tải lên. Máy chủ vẫn kiểm tra chữ ký nhị phân và giới hạn 2MB.
                   </p>
                   <input
                     ref={fileInputRef}
@@ -596,20 +722,34 @@ export const SettingsPage: React.FC = () => {
                     aria-label="Tải lên ảnh đại diện"
                     className="hidden"
                   />
-                  <button
-                    type="button"
-                    disabled={avatarBusy}
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex cursor-pointer items-center gap-2 border px-3.5 py-2 text-xs font-medium hover:bg-[var(--hover)] disabled:opacity-50"
-                    style={{
-                      borderColor: 'var(--accent)',
-                      color: 'var(--accent)',
-                      backgroundColor: 'var(--bg)',
-                    }}
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    <span>{avatarBusy ? 'Đang xử lý ảnh...' : 'Tải ảnh từ máy tính'}</span>
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      disabled={avatarBusy}
+                      onClick={() => fileInputRef.current?.click()}
+                      className="inline-flex cursor-pointer items-center gap-2 border px-3.5 py-2 text-xs font-medium hover:bg-[var(--hover)] disabled:opacity-50"
+                      style={{
+                        borderColor: 'var(--accent)',
+                        color: 'var(--accent)',
+                        backgroundColor: 'var(--bg)',
+                      }}
+                    >
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>{avatarBusy ? 'Đang xử lý ảnh...' : 'Tải ảnh từ máy tính'}</span>
+                    </button>
+                    {user?.profile.avatarType === 'upload' && !avatarPreview && (
+                      <button
+                        type="button"
+                        disabled={avatarBusy}
+                        onClick={() => void handleRemoveAvatar()}
+                        className="inline-flex cursor-pointer items-center gap-2 border px-3.5 py-2 text-xs font-medium hover:bg-[var(--hover)] disabled:opacity-50"
+                        style={{ borderColor: 'var(--border-strong)', color: 'var(--muted)' }}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Gỡ ảnh</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
 

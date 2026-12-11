@@ -16,6 +16,7 @@ import type {
 } from '../types/library';
 import { ARTICLES, EVENTS, FIGURES, PERIODS } from '../data';
 import { knowledgeApi, notesApi, readingApi } from '../services/api';
+import { isChristmasSeason } from '../utils/noelSeason';
 import { useAuth } from './AuthContext';
 
 const STORAGE_KEY = 'vn-history-private-library:v2';
@@ -47,10 +48,14 @@ const THEME_META_COLOR: Record<`${ThemeColor}-${ThemeMode}`, string> = {
   'heritage-dark': '#101614',
   'burgundy-light': '#faf5f1',
   'burgundy-dark': '#171113',
+  'noel-light': '#dce7ef',
+  'noel-dark': '#152536',
 };
 
 function sanitizeThemeColor(v: unknown): ThemeColor {
-  return v === 'heritage' || v === 'burgundy' || v === 'ivory' ? v : 'ivory';
+  return v === 'heritage' || v === 'burgundy' || v === 'noel' || v === 'ivory'
+    ? v
+    : 'ivory';
 }
 
 function sanitizeThemeMode(v: unknown): ThemeMode {
@@ -325,6 +330,17 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   }, [themeColor, themeMode, state.fontSize, state.serifBody]);
 
+  // The Noel palette is December-only: if a stale 'noel' selection survives
+  // into another month (e.g. a guest's saved local state), fall back to the
+  // default archival palette so the seasonal theme never leaks outside the season.
+  useEffect(() => {
+    if (state.themeColor === 'noel' && !isChristmasSeason()) {
+      setState((prev) =>
+        prev.themeColor === 'noel' ? { ...prev, themeColor: 'ivory' } : prev
+      );
+    }
+  }, [state.themeColor]);
+
   // Persist guest state to localStorage ONLY when unauthenticated
   useEffect(() => {
     if (isAuthenticated) return;
@@ -408,7 +424,13 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const p = user.profile;
       setState((prev) => ({
         ...prev,
-        themeColor: sanitizeThemeColor(p.themeColor),
+        // 'noel' is a December-only seasonal theme never sent to the backend.
+        // Keep the current seasonal pick while in season; otherwise adopt the
+        // server value (also reverting a stale 'noel' after the season ends).
+        themeColor:
+          prev.themeColor === 'noel' && isChristmasSeason()
+            ? 'noel'
+            : sanitizeThemeColor(p.themeColor),
         themeMode: sanitizeThemeMode(p.themeMode),
         theme: p.themeMode === 'dark' ? 'dark' : 'light',
         backgroundId: p.backgroundId || 'dong-ho-painting',
@@ -431,7 +453,10 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const p = user.profile;
     setState((prev) => ({
       ...prev,
-      themeColor: sanitizeThemeColor(p.themeColor),
+      themeColor:
+        prev.themeColor === 'noel' && isChristmasSeason()
+          ? 'noel'
+          : sanitizeThemeColor(p.themeColor),
       themeMode: sanitizeThemeMode(p.themeMode),
       theme: p.themeMode === 'dark' ? 'dark' : 'light',
       backgroundId: p.backgroundId || 'dong-ho-painting',
@@ -488,7 +513,11 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const setThemeColor = useCallback(
     (color: ThemeColor) => {
       setState((prev) => ({ ...prev, themeColor: color }));
-      syncPreference({ themeColor: color });
+      // 'noel' is a client-side seasonal theme; the backend schema and the
+      // server-side preferences column only persist the three archival palettes.
+      if (color !== 'noel') {
+        syncPreference({ themeColor: color });
+      }
     },
     [syncPreference]
   );

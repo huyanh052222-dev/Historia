@@ -198,7 +198,7 @@ export const FiguresPage: React.FC = () => {
               return (
                 <article
                   key={fig.id}
-                  className="border p-5 sm:p-6"
+                  className="noel-card border p-5 sm:p-6"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     borderColor: 'var(--border)',

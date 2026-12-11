@@ -204,7 +204,7 @@ export const HomePage: React.FC = () => {
       <section aria-label="Tiếp tục đọc" className="mt-8">
         {continueArticle ? (
           <div
-            className="flex flex-col justify-between gap-5 border p-5 sm:flex-row sm:items-center sm:p-6"
+            className="noel-card flex flex-col justify-between gap-5 border p-5 sm:flex-row sm:items-center sm:p-6"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -268,7 +268,7 @@ export const HomePage: React.FC = () => {
         ) : (
           firstArticle && (
             <div
-              className="flex flex-col justify-between gap-4 border p-5 sm:flex-row sm:items-center sm:p-6"
+              className="noel-card flex flex-col justify-between gap-4 border p-5 sm:flex-row sm:items-center sm:p-6"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border)',
@@ -473,7 +473,7 @@ export const HomePage: React.FC = () => {
               <Link
                 key={period.id}
                 to={`/giai-doan/${period.slug}`}
-                className="group flex flex-col justify-between border p-5 no-underline transition-colors hover:border-[var(--accent)]"
+                className="noel-card group flex flex-col justify-between border p-5 no-underline transition-colors hover:border-[var(--accent)]"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border)',
@@ -551,7 +551,7 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={article.id}
                     to={`/bai-viet/${article.slug}`}
-                    className="block border p-3.5 no-underline transition-colors hover:border-[var(--accent)]"
+                    className="noel-card block border p-3.5 no-underline transition-colors hover:border-[var(--accent)]"
                     style={{
                       backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border)',

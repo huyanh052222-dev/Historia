@@ -22,6 +22,7 @@ import { PERIODS } from '../data';
 import { useAuth } from '../context/AuthContext';
 import { useLibrary } from '../context/LibraryContext';
 import { ResearcherAvatar } from './ArchivalArtwork';
+import { MusicPlayer } from './Music/MusicPlayer';
 import type { ThemeColor, ThemeMode } from '../types/library';
 
 const PALETTE_OPTIONS: { id: ThemeColor; label: string; swatches: [string, string] }[] = [
@@ -115,7 +116,7 @@ export const LibraryLayout: React.FC = () => {
     >
       {/* Top Archival Navigation — Single Crisp Horizontal Row */}
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur-sm"
+        className="noel-header sticky top-0 z-40 border-b backdrop-blur-sm"
         style={{
           backgroundColor: 'color-mix(in srgb, var(--bg) 94%, transparent)',
           borderColor: 'var(--border)',
@@ -756,6 +757,9 @@ export const LibraryLayout: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* December-only Christmas music box, docked bottom-left */}
+      <MusicPlayer />
     </div>
   );
 };

@@ -297,6 +297,106 @@
   --ep-chk-bd: #483f29;
 }
 
+/* ==========================================================================
+   7. Noel — exclusive Christmas-season palette (icy blue-gray + deepened
+   gold), ported from the ManageWeb Winter Edition. Offered in Settings only
+   during December; selected like any other palette.
+   ========================================================================== */
+
+/* Noel — Light */
+[data-theme-color="noel"][data-theme-mode="light"] {
+  --bg: #dce7ef;
+  --surface: #e5edf2;
+  --surface-elevated: #d4e1ea;
+  --card: #eef4f8;
+  --hover: #d4e1ea;
+  --active: #c4d5e1;
+
+  --primary: #17232d;
+  --secondary: #40566a;
+  --accent: #b8960a;
+  --accent-hover: #9a7d06;
+  --accent-soft: #efe6bf;
+  --accent-border: #d8c667;
+
+  --text: #17232d;
+  --ink-secondary: #2c4356;
+  --muted: #40566a;
+
+  --border: #9db3c4;
+  --border-strong: #6f8aa0;
+
+  --seal: #a5372d;
+  --seal-soft: #f2e6e3;
+
+  --ep-fact-fg: #1d5740;
+  --ep-fact-bg: #e2efe9;
+  --ep-fact-bd: #b6d3c4;
+
+  --ep-hyp-fg: #22496f;
+  --ep-hyp-bg: #e1eef7;
+  --ep-hyp-bd: #b0cfe4;
+
+  --ep-leg-fg: #7a5012;
+  --ep-leg-bg: #f3ead4;
+  --ep-leg-bd: #ddca9e;
+
+  --ep-deb-fg: #872b22;
+  --ep-deb-bg: #f5e8e5;
+  --ep-deb-bd: #ddbcb6;
+
+  --ep-chk-fg: #5a4a1f;
+  --ep-chk-bg: #ece7d8;
+  --ep-chk-bd: #cfc4a4;
+}
+
+/* Noel — Dark */
+[data-theme-color="noel"][data-theme-mode="dark"] {
+  --bg: #152536;
+  --surface: #223341;
+  --surface-elevated: #2c4356;
+  --card: #223341;
+  --hover: #2c4356;
+  --active: #35495d;
+
+  --primary: #d9b900;
+  --secondary: #a9bccb;
+  --accent: #d9b900;
+  --accent-hover: #e6c94d;
+  --accent-soft: #3a3f26;
+  --accent-border: #5c5a2f;
+
+  --text: #e5edf2;
+  --ink-secondary: #c6d5e0;
+  --muted: #a9bccb;
+
+  --border: #35495d;
+  --border-strong: #4d6478;
+
+  --seal: #de8578;
+  --seal-soft: #3a2622;
+
+  --ep-fact-fg: #7cc4a5;
+  --ep-fact-bg: #16291f;
+  --ep-fact-bd: #2d4d43;
+
+  --ep-hyp-fg: #8db5e3;
+  --ep-hyp-bg: #192534;
+  --ep-hyp-bd: #2b415a;
+
+  --ep-leg-fg: #e2b86e;
+  --ep-leg-bg: #2d2a1c;
+  --ep-leg-bd: #4e4426;
+
+  --ep-deb-fg: #e38c80;
+  --ep-deb-bg: #32201d;
+  --ep-deb-bd: #54322d;
+
+  --ep-chk-fg: #d1ba7e;
+  --ep-chk-bg: #2c2a1e;
+  --ep-chk-bd: #4a432c;
+}
+
 /* Unified Backwards-Compatible Aliases */
 :root,
 [data-theme-color] {

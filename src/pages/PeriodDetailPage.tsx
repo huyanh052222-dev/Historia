@@ -626,7 +626,7 @@ export const PeriodDetailPage: React.FC = () => {
             {periodFigures.map((fig) => (
               <div
                 key={fig.id}
-                className="flex flex-col justify-between border p-5"
+                className="noel-card flex flex-col justify-between border p-5"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border)',

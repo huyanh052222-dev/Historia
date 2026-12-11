@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLibrary } from '../context/LibraryContext';
+import { useChristmasSeason } from '../components/Noel/noelContext';
 import { ApiError, authApi } from '../services/api';
 import {
   HistoricalBannerArtwork,
@@ -43,6 +44,7 @@ const THEME_PALETTES: {
   name: string;
   desc: string;
   swatches: [string, string, string];
+  seasonal?: boolean;
 }[] = [
   {
     id: 'ivory',
@@ -61,6 +63,13 @@ const THEME_PALETTES: {
     name: 'Royal Burgundy',
     desc: 'Đỏ rượu vang, đồng cũ và giấy kem nhẹ',
     swatches: ['#faf5f1', '#73232e', '#8f6232'],
+  },
+  {
+    id: 'noel',
+    name: 'Noel Đặc quyền',
+    desc: 'Xanh băng mùa đông và vàng lễ hội — chỉ trong mùa Giáng sinh',
+    swatches: ['#e5edf2', '#223341', '#d9b900'],
+    seasonal: true,
   },
 ];
 
@@ -85,6 +94,10 @@ export const SettingsPage: React.FC = () => {
     setFontSize,
     setSerifBody,
   } = useLibrary();
+  const isNoelSeason = useChristmasSeason();
+  const visiblePalettes = THEME_PALETTES.filter(
+    (pal) => !pal.seasonal || isNoelSeason
+  );
   const navigate = useNavigate();
 
   // Profile form state
@@ -389,12 +402,13 @@ export const SettingsPage: React.FC = () => {
               className="font-display m-0 text-xl font-medium"
               style={{ color: 'var(--text)' }}
             >
-              Hệ thống 6 Giao diện đọc (3 Bảng màu × Sáng / Tối)
+              Hệ thống {visiblePalettes.length * 2} Giao diện đọc ({visiblePalettes.length} Bảng
+              màu × Sáng / Tối)
             </h2>
           </div>
 
           <div className="grid gap-3 md:grid-cols-3">
-            {THEME_PALETTES.map((pal) => {
+            {visiblePalettes.map((pal) => {
               const active = themeColor === pal.id;
               return (
                 <button
@@ -421,8 +435,18 @@ export const SettingsPage: React.FC = () => {
                       </div>
                       {active && <Check className="h-4 w-4" style={{ color: 'var(--accent)' }} />}
                     </div>
-                    <div className="font-display text-base font-medium" style={{ color: 'var(--text)' }}>
-                      {pal.name}
+                    <div className="flex items-center gap-2">
+                      <div className="font-display text-base font-medium" style={{ color: 'var(--text)' }}>
+                        {pal.name}
+                      </div>
+                      {pal.seasonal && (
+                        <span
+                          className="shrink-0 border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide"
+                          style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+                        >
+                          Mùa Noel
+                        </span>
+                      )}
                     </div>
                     <div className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
                       {pal.desc}

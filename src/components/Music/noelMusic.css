@@ -1,0 +1,317 @@
+/* Noel seasonal music box — archival editorial styling.
+   Docked at the bottom-LEFT corner of the page. Reads the semantic theme
+   tokens (--surface / --border / --text / --accent / --seal) so it inherits
+   the active palette, including the December "noel" theme. Sits below the
+   snowfall canvas (z 400) and above page content. */
+
+.music-player {
+  position: fixed;
+  z-index: 300;
+  color: var(--text);
+}
+
+.music-player--desktop {
+  left: calc(1.25rem + env(safe-area-inset-left, 0px));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(340px, calc(100vw - 2.5rem));
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 34px rgba(23, 35, 45, 0.18);
+  /* A hairline gold rule along the top edge, like an illuminated manuscript. */
+  border-top: 3px solid var(--accent);
+}
+
+.music-player__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.music-player__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.music-player__eyebrow {
+  margin: 0;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.music-player__title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.music-player__artist {
+  flex: none;
+  font-size: 0.6875rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---- Now Playing marquee ------------------------------------------------ */
+
+.music-marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.music-marquee__track {
+  display: inline-flex;
+  width: max-content;
+  animation: music-marquee 16s linear infinite;
+}
+
+.music-marquee__text {
+  padding-right: 3rem;
+}
+
+@keyframes music-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.music-marquee__static {
+  display: block;
+  color: var(--muted);
+}
+
+/* ---- Controls ------------------------------------------------------------ */
+
+.music-player__toggle,
+.music-player__mute,
+.music-sheet__close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast, 150ms) ease,
+    color var(--duration-fast, 150ms) ease,
+    border-color var(--duration-fast, 150ms) ease;
+}
+
+.music-player__toggle {
+  flex: none;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.music-player__toggle:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.music-player__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.music-player__time {
+  flex: none;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-player__mute {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.music-player__mute:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Range sliders -------------------------------------------------------- */
+
+.music-range {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) var(--fill, 0%),
+    var(--surface-elevated) var(--fill, 0%)
+  );
+  cursor: pointer;
+}
+
+.music-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  transition: background var(--duration-fast, 150ms) ease;
+}
+
+.music-range:hover::-webkit-slider-thumb,
+.music-range:focus-visible::-webkit-slider-thumb {
+  background: var(--accent-hover);
+}
+
+.music-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+
+.music-range--volume {
+  max-width: 88px;
+}
+
+.music-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- Mobile: FAB (bottom-left) + bottom sheet ---------------------------- */
+
+.music-fab {
+  position: fixed;
+  left: calc(1.25rem + env(safe-area-inset-left, 0px));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 300;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(23, 35, 45, 0.22);
+  transition:
+    opacity var(--duration-base, 220ms) ease,
+    transform var(--duration-base, 220ms) ease;
+}
+
+.music-player--mobile[data-open='true'] .music-fab {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.music-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300;
+  width: 100vw;
+  min-height: calc(190px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 -14px 34px rgba(23, 35, 45, 0.2);
+  transform: translateY(105%);
+  transition: transform var(--duration-slow, 360ms) ease;
+}
+
+.music-player--mobile[data-open='true'] .music-sheet {
+  transform: translateY(0);
+}
+
+.music-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.music-sheet__head .music-player__title {
+  font-size: 1.125rem;
+}
+
+.music-sheet__close {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.music-sheet__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.music-sheet__body {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- Motion & print preferences ------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .music-marquee__track {
+    animation: none;
+  }
+
+  .music-player--desktop,
+  .music-fab,
+  .music-sheet {
+    transition: none;
+  }
+}
+
+@media print {
+  .music-player {
+    display: none;
+  }
+}

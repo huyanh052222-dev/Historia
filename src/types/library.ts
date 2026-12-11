@@ -44,7 +44,7 @@ export type SourceVerificationStatus =
 
 export type ReadingTheme = 'light' | 'sepia' | 'dark';
 
-export type ThemeColor = 'ivory' | 'heritage' | 'burgundy';
+export type ThemeColor = 'ivory' | 'heritage' | 'burgundy' | 'noel';
 
 export type ThemeMode = 'light' | 'dark';
 
